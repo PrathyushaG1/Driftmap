@@ -1,0 +1,1864 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "organization": "Acme Enterprise",
+    "last_updated": "2026-07-12",
+    "total_services": 52,
+    "total_dependencies": 134
+  },
+  "services": [
+    {
+      "id": "payments-api-v1",
+      "name": "Payments API v1",
+      "type": "api",
+      "team": "Payments Team",
+      "tier": "critical",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.99%",
+          "penalty_per_hour": 10000
+        },
+        {
+          "type": "response_time",
+          "commitment": "<200ms p99",
+          "penalty_per_hour": 5000
+        }
+      ],
+      "compliance_tags": [
+        "PCI-DSS",
+        "SOC2"
+      ],
+      "description": "Core payment processing API"
+    },
+    {
+      "id": "payments-api-v2",
+      "name": "Payments API v2",
+      "type": "api",
+      "team": "Payments Team",
+      "tier": "critical",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.99%",
+          "penalty_per_hour": 10000
+        }
+      ],
+      "compliance_tags": [
+        "PCI-DSS",
+        "SOC2"
+      ],
+      "description": "Next-gen payment API"
+    },
+    {
+      "id": "order-service",
+      "name": "Order Service",
+      "type": "service",
+      "team": "Orders Team",
+      "tier": "critical",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.9%",
+          "penalty_per_hour": 5000
+        },
+        {
+          "type": "throughput",
+          "commitment": "1000 TPS",
+          "penalty_per_hour": 2000
+        }
+      ],
+      "compliance_tags": [
+        "SOC2"
+      ],
+      "description": "Order processing engine"
+    },
+    {
+      "id": "order-db",
+      "name": "Order Database",
+      "type": "database",
+      "team": "Data Team",
+      "tier": "critical",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.95%",
+          "penalty_per_hour": 8000
+        }
+      ],
+      "compliance_tags": [
+        "SOC2",
+        "GDPR"
+      ],
+      "description": "Primary order datastore"
+    },
+    {
+      "id": "user-service",
+      "name": "User Service",
+      "type": "service",
+      "team": "Auth Team",
+      "tier": "critical",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.9%",
+          "penalty_per_hour": 5000
+        }
+      ],
+      "compliance_tags": [
+        "GDPR",
+        "SOC2"
+      ],
+      "description": "User management and profiles"
+    },
+    {
+      "id": "auth-service",
+      "name": "Auth Service",
+      "type": "service",
+      "team": "Auth Team",
+      "tier": "critical",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.99%",
+          "penalty_per_hour": 10000
+        }
+      ],
+      "compliance_tags": [
+        "SOC2",
+        "GDPR"
+      ],
+      "description": "Authentication and authorization"
+    },
+    {
+      "id": "webhook-service",
+      "name": "Webhook Service",
+      "type": "service",
+      "team": "Platform Team",
+      "tier": "high",
+      "slas": [
+        {
+          "type": "response_time",
+          "commitment": "<30s timeout",
+          "penalty_per_hour": 1000
+        }
+      ],
+      "compliance_tags": [
+        "SOC2"
+      ],
+      "description": "Webhook delivery service"
+    },
+    {
+      "id": "notification-service",
+      "name": "Notification Service",
+      "type": "service",
+      "team": "Platform Team",
+      "tier": "high",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.5%",
+          "penalty_per_hour": 1000
+        }
+      ],
+      "compliance_tags": [
+        "GDPR"
+      ],
+      "description": "Email/push notification delivery"
+    },
+    {
+      "id": "inventory-service",
+      "name": "Inventory Service",
+      "type": "service",
+      "team": "Inventory Team",
+      "tier": "high",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.9%",
+          "penalty_per_hour": 3000
+        }
+      ],
+      "compliance_tags": [
+        "SOC2"
+      ],
+      "description": "Stock and inventory management"
+    },
+    {
+      "id": "shipping-service",
+      "name": "Shipping Service",
+      "type": "service",
+      "team": "Fulfillment Team",
+      "tier": "high",
+      "slas": [
+        {
+          "type": "response_time",
+          "commitment": "<24h fulfillment",
+          "penalty_per_hour": 2000
+        }
+      ],
+      "compliance_tags": [
+        "SOC2"
+      ],
+      "description": "Shipping and logistics"
+    },
+    {
+      "id": "tax-calc-service",
+      "name": "Tax Calculation Service",
+      "type": "service",
+      "team": "Finance Team",
+      "tier": "high",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.9%",
+          "penalty_per_hour": 4000
+        }
+      ],
+      "compliance_tags": [
+        "SOC2"
+      ],
+      "description": "Tax computation engine"
+    },
+    {
+      "id": "analytics-service",
+      "name": "Analytics Service",
+      "type": "service",
+      "team": "Data Team",
+      "tier": "medium",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99%",
+          "penalty_per_hour": 500
+        }
+      ],
+      "compliance_tags": [
+        "GDPR"
+      ],
+      "description": "Business analytics and reporting"
+    },
+    {
+      "id": "analytics-db",
+      "name": "Analytics Database",
+      "type": "database",
+      "team": "Data Team",
+      "tier": "medium",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99%",
+          "penalty_per_hour": 500
+        }
+      ],
+      "compliance_tags": [
+        "GDPR"
+      ],
+      "description": "Analytics data warehouse"
+    },
+    {
+      "id": "search-service",
+      "name": "Search Service",
+      "type": "service",
+      "team": "Platform Team",
+      "tier": "medium",
+      "slas": [
+        {
+          "type": "response_time",
+          "commitment": "<100ms p99",
+          "penalty_per_hour": 1000
+        }
+      ],
+      "compliance_tags": [
+        "SOC2"
+      ],
+      "description": "Product and content search"
+    },
+    {
+      "id": "cdn-service",
+      "name": "CDN Service",
+      "type": "service",
+      "team": "Platform Team",
+      "tier": "medium",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.9%",
+          "penalty_per_hour": 2000
+        }
+      ],
+      "compliance_tags": [],
+      "description": "Content delivery network"
+    },
+    {
+      "id": "email-service",
+      "name": "Email Service",
+      "type": "service",
+      "team": "Platform Team",
+      "tier": "medium",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.5%",
+          "penalty_per_hour": 500
+        }
+      ],
+      "compliance_tags": [
+        "GDPR"
+      ],
+      "description": "Transactional email delivery"
+    },
+    {
+      "id": "sms-service",
+      "name": "SMS Service",
+      "type": "service",
+      "team": "Platform Team",
+      "tier": "medium",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99%",
+          "penalty_per_hour": 500
+        }
+      ],
+      "compliance_tags": [
+        "GDPR"
+      ],
+      "description": "SMS notification delivery"
+    },
+    {
+      "id": "push-service",
+      "name": "Push Notification Service",
+      "type": "service",
+      "team": "Platform Team",
+      "tier": "medium",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99%",
+          "penalty_per_hour": 300
+        }
+      ],
+      "compliance_tags": [],
+      "description": "Mobile push notifications"
+    },
+    {
+      "id": "reporting-service",
+      "name": "Reporting Service",
+      "type": "service",
+      "team": "Data Team",
+      "tier": "medium",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99%",
+          "penalty_per_hour": 500
+        }
+      ],
+      "compliance_tags": [
+        "GDPR",
+        "SOC2"
+      ],
+      "description": "Report generation and scheduling"
+    },
+    {
+      "id": "audit-log-service",
+      "name": "Audit Log Service",
+      "type": "service",
+      "team": "Security Team",
+      "tier": "high",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.9%",
+          "penalty_per_hour": 3000
+        }
+      ],
+      "compliance_tags": [
+        "SOC2",
+        "GDPR",
+        "HIPAA"
+      ],
+      "description": "Centralized audit logging"
+    },
+    {
+      "id": "encryption-service",
+      "name": "Encryption Service",
+      "type": "service",
+      "team": "Security Team",
+      "tier": "critical",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.99%",
+          "penalty_per_hour": 8000
+        }
+      ],
+      "compliance_tags": [
+        "PCI-DSS",
+        "SOC2",
+        "HIPAA"
+      ],
+      "description": "Data encryption/decryption"
+    },
+    {
+      "id": "api-gateway",
+      "name": "API Gateway",
+      "type": "gateway",
+      "team": "Platform Team",
+      "tier": "critical",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.99%",
+          "penalty_per_hour": 12000
+        },
+        {
+          "type": "response_time",
+          "commitment": "<50ms p99",
+          "penalty_per_hour": 5000
+        }
+      ],
+      "compliance_tags": [
+        "SOC2"
+      ],
+      "description": "API gateway and rate limiting"
+    },
+    {
+      "id": "load-balancer",
+      "name": "Load Balancer",
+      "type": "infrastructure",
+      "team": "DevOps Team",
+      "tier": "critical",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.99%",
+          "penalty_per_hour": 10000
+        }
+      ],
+      "compliance_tags": [],
+      "description": "Traffic distribution"
+    },
+    {
+      "id": "cache-layer",
+      "name": "Cache Layer (Redis)",
+      "type": "database",
+      "team": "DevOps Team",
+      "tier": "high",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.9%",
+          "penalty_per_hour": 3000
+        }
+      ],
+      "compliance_tags": [],
+      "description": "Distributed caching layer"
+    },
+    {
+      "id": "message-queue",
+      "name": "Message Queue (Kafka)",
+      "type": "infrastructure",
+      "team": "DevOps Team",
+      "tier": "critical",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.95%",
+          "penalty_per_hour": 6000
+        }
+      ],
+      "compliance_tags": [
+        "SOC2"
+      ],
+      "description": "Event streaming platform"
+    },
+    {
+      "id": "user-db",
+      "name": "User Database",
+      "type": "database",
+      "team": "Data Team",
+      "tier": "critical",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.95%",
+          "penalty_per_hour": 8000
+        }
+      ],
+      "compliance_tags": [
+        "GDPR",
+        "SOC2"
+      ],
+      "description": "User data primary store"
+    },
+    {
+      "id": "payment-gateway",
+      "name": "Payment Gateway",
+      "type": "external",
+      "team": "Payments Team",
+      "tier": "critical",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.9%",
+          "penalty_per_hour": 8000
+        }
+      ],
+      "compliance_tags": [
+        "PCI-DSS",
+        "SOC2"
+      ],
+      "description": "External payment processor"
+    },
+    {
+      "id": "fraud-service",
+      "name": "Fraud Detection Service",
+      "type": "service",
+      "team": "Security Team",
+      "tier": "critical",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.9%",
+          "penalty_per_hour": 5000
+        }
+      ],
+      "compliance_tags": [
+        "PCI-DSS",
+        "SOC2"
+      ],
+      "description": "Real-time fraud detection"
+    },
+    {
+      "id": "refund-service",
+      "name": "Refund Service",
+      "type": "service",
+      "team": "Payments Team",
+      "tier": "high",
+      "slas": [
+        {
+          "type": "response_time",
+          "commitment": "<48h processing",
+          "penalty_per_hour": 2000
+        }
+      ],
+      "compliance_tags": [
+        "PCI-DSS",
+        "SOC2"
+      ],
+      "description": "Refund processing workflow"
+    },
+    {
+      "id": "subscription-service",
+      "name": "Subscription Service",
+      "type": "service",
+      "team": "Payments Team",
+      "tier": "high",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.9%",
+          "penalty_per_hour": 4000
+        }
+      ],
+      "compliance_tags": [
+        "PCI-DSS",
+        "SOC2"
+      ],
+      "description": "Recurring billing management"
+    },
+    {
+      "id": "promo-service",
+      "name": "Promo/Discount Service",
+      "type": "service",
+      "team": "Orders Team",
+      "tier": "medium",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99%",
+          "penalty_per_hour": 500
+        }
+      ],
+      "compliance_tags": [
+        "SOC2"
+      ],
+      "description": "Promotion code validation"
+    },
+    {
+      "id": "cart-service",
+      "name": "Cart Service",
+      "type": "service",
+      "team": "Orders Team",
+      "tier": "high",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.9%",
+          "penalty_per_hour": 3000
+        }
+      ],
+      "compliance_tags": [
+        "SOC2"
+      ],
+      "description": "Shopping cart management"
+    },
+    {
+      "id": "pricing-service",
+      "name": "Pricing Service",
+      "type": "service",
+      "team": "Finance Team",
+      "tier": "high",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.9%",
+          "penalty_per_hour": 3000
+        }
+      ],
+      "compliance_tags": [
+        "SOC2"
+      ],
+      "description": "Dynamic pricing engine"
+    },
+    {
+      "id": "discount-engine",
+      "name": "Discount Engine",
+      "type": "service",
+      "team": "Finance Team",
+      "tier": "medium",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99%",
+          "penalty_per_hour": 500
+        }
+      ],
+      "compliance_tags": [
+        "SOC2"
+      ],
+      "description": "Discount calculation rules"
+    },
+    {
+      "id": "loyalty-service",
+      "name": "Loyalty Service",
+      "type": "service",
+      "team": "Marketing Team",
+      "tier": "medium",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99%",
+          "penalty_per_hour": 500
+        }
+      ],
+      "compliance_tags": [
+        "GDPR"
+      ],
+      "description": "Customer loyalty program"
+    },
+    {
+      "id": "review-service",
+      "name": "Review Service",
+      "type": "service",
+      "team": "Marketing Team",
+      "tier": "low",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99%",
+          "penalty_per_hour": 100
+        }
+      ],
+      "compliance_tags": [
+        "GDPR"
+      ],
+      "description": "Product reviews and ratings"
+    },
+    {
+      "id": "recommendation-service",
+      "name": "Recommendation Engine",
+      "type": "service",
+      "team": "ML Team",
+      "tier": "medium",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99%",
+          "penalty_per_hour": 500
+        }
+      ],
+      "compliance_tags": [
+        "GDPR"
+      ],
+      "description": "ML-powered recommendations"
+    },
+    {
+      "id": "ml-pipeline",
+      "name": "ML Pipeline Service",
+      "type": "service",
+      "team": "ML Team",
+      "tier": "medium",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99%",
+          "penalty_per_hour": 500
+        }
+      ],
+      "compliance_tags": [
+        "GDPR"
+      ],
+      "description": "Model training and deployment"
+    },
+    {
+      "id": "data-lake",
+      "name": "Data Lake",
+      "type": "database",
+      "team": "Data Team",
+      "tier": "medium",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99%",
+          "penalty_per_hour": 500
+        }
+      ],
+      "compliance_tags": [
+        "GDPR",
+        "SOC2"
+      ],
+      "description": "Raw data storage"
+    },
+    {
+      "id": "etl-pipeline",
+      "name": "ETL Pipeline",
+      "type": "service",
+      "team": "Data Team",
+      "tier": "medium",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99%",
+          "penalty_per_hour": 500
+        }
+      ],
+      "compliance_tags": [
+        "GDPR"
+      ],
+      "description": "Data transformation pipeline"
+    },
+    {
+      "id": "monitoring-service",
+      "name": "Monitoring (Datadog)",
+      "type": "service",
+      "team": "DevOps Team",
+      "tier": "high",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.9%",
+          "penalty_per_hour": 2000
+        }
+      ],
+      "compliance_tags": [
+        "SOC2"
+      ],
+      "description": "Metrics and alerting"
+    },
+    {
+      "id": "logging-service",
+      "name": "Centralized Logging",
+      "type": "service",
+      "team": "DevOps Team",
+      "tier": "high",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.9%",
+          "penalty_per_hour": 2000
+        }
+      ],
+      "compliance_tags": [
+        "SOC2"
+      ],
+      "description": "Log aggregation and search"
+    },
+    {
+      "id": "secrets-manager",
+      "name": "Secrets Manager",
+      "type": "service",
+      "team": "Security Team",
+      "tier": "critical",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.99%",
+          "penalty_per_hour": 10000
+        }
+      ],
+      "compliance_tags": [
+        "SOC2",
+        "HIPAA"
+      ],
+      "description": "Credential management"
+    },
+    {
+      "id": "identity-provider",
+      "name": "Identity Provider",
+      "type": "service",
+      "team": "Auth Team",
+      "tier": "critical",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.99%",
+          "penalty_per_hour": 10000
+        }
+      ],
+      "compliance_tags": [
+        "SOC2",
+        "GDPR"
+      ],
+      "description": "SSO and identity federation"
+    },
+    {
+      "id": "mobile-api",
+      "name": "Mobile API",
+      "type": "api",
+      "team": "Mobile Team",
+      "tier": "high",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.9%",
+          "penalty_per_hour": 3000
+        }
+      ],
+      "compliance_tags": [
+        "SOC2"
+      ],
+      "description": "Mobile app backend API"
+    },
+    {
+      "id": "web-frontend",
+      "name": "Web Frontend",
+      "type": "frontend",
+      "team": "Web Team",
+      "tier": "high",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.9%",
+          "penalty_per_hour": 2000
+        }
+      ],
+      "compliance_tags": [],
+      "description": "Customer-facing web app"
+    },
+    {
+      "id": "admin-dashboard",
+      "name": "Admin Dashboard",
+      "type": "frontend",
+      "team": "Web Team",
+      "tier": "medium",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99%",
+          "penalty_per_hour": 500
+        }
+      ],
+      "compliance_tags": [
+        "SOC2"
+      ],
+      "description": "Internal admin interface"
+    },
+    {
+      "id": "billing-service",
+      "name": "Billing Service",
+      "type": "service",
+      "team": "Finance Team",
+      "tier": "high",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.9%",
+          "penalty_per_hour": 5000
+        }
+      ],
+      "compliance_tags": [
+        "PCI-DSS",
+        "SOC2"
+      ],
+      "description": "Invoice generation and billing"
+    },
+    {
+      "id": "invoice-service",
+      "name": "Invoice Service",
+      "type": "service",
+      "team": "Finance Team",
+      "tier": "medium",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99%",
+          "penalty_per_hour": 1000
+        }
+      ],
+      "compliance_tags": [
+        "SOC2"
+      ],
+      "description": "Invoice management"
+    },
+    {
+      "id": "currency-service",
+      "name": "Currency Conversion",
+      "type": "service",
+      "team": "Finance Team",
+      "tier": "medium",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99%",
+          "penalty_per_hour": 500
+        }
+      ],
+      "compliance_tags": [
+        "SOC2"
+      ],
+      "description": "FX rate and conversion"
+    },
+    {
+      "id": "settlement-service",
+      "name": "Settlement Service",
+      "type": "service",
+      "team": "Finance Team",
+      "tier": "high",
+      "slas": [
+        {
+          "type": "response_time",
+          "commitment": "<T+2 settlement",
+          "penalty_per_hour": 3000
+        }
+      ],
+      "compliance_tags": [
+        "PCI-DSS",
+        "SOC2"
+      ],
+      "description": "Payment settlement processing"
+    },
+    {
+      "id": "feature-flag-service",
+      "name": "Feature Flag Service",
+      "type": "service",
+      "team": "Platform Team",
+      "tier": "high",
+      "slas": [
+        {
+          "type": "uptime",
+          "commitment": "99.9%",
+          "penalty_per_hour": 3000
+        }
+      ],
+      "compliance_tags": [
+        "SOC2"
+      ],
+      "description": "Runtime feature rollout and kill switches"
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "payments-api-v1",
+      "to": "order-service",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "payments-api-v1",
+      "to": "billing-service",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "payments-api-v1",
+      "to": "fraud-service",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "payments-api-v1",
+      "to": "payment-gateway",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "order-service",
+      "to": "order-db",
+      "type": "database",
+      "criticality": "hard"
+    },
+    {
+      "from": "order-service",
+      "to": "inventory-service",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "order-service",
+      "to": "shipping-service",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "order-service",
+      "to": "notification-service",
+      "type": "event",
+      "criticality": "soft"
+    },
+    {
+      "from": "order-service",
+      "to": "tax-calc-service",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "order-service",
+      "to": "promo-service",
+      "type": "api_call",
+      "criticality": "soft"
+    },
+    {
+      "from": "order-service",
+      "to": "cart-service",
+      "type": "api_call",
+      "criticality": "soft"
+    },
+    {
+      "from": "user-service",
+      "to": "user-db",
+      "type": "database",
+      "criticality": "hard"
+    },
+    {
+      "from": "user-service",
+      "to": "identity-provider",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "user-service",
+      "to": "auth-service",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "auth-service",
+      "to": "identity-provider",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "auth-service",
+      "to": "secrets-manager",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "auth-service",
+      "to": "encryption-service",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "webhook-service",
+      "to": "message-queue",
+      "type": "event",
+      "criticality": "hard"
+    },
+    {
+      "from": "notification-service",
+      "to": "email-service",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "notification-service",
+      "to": "sms-service",
+      "type": "api_call",
+      "criticality": "soft"
+    },
+    {
+      "from": "notification-service",
+      "to": "push-service",
+      "type": "api_call",
+      "criticality": "soft"
+    },
+    {
+      "from": "shipping-service",
+      "to": "inventory-service",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "billing-service",
+      "to": "payments-api-v1",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "billing-service",
+      "to": "invoice-service",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "billing-service",
+      "to": "tax-calc-service",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "billing-service",
+      "to": "currency-service",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "refund-service",
+      "to": "payments-api-v1",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "refund-service",
+      "to": "order-service",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "subscription-service",
+      "to": "payments-api-v1",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "subscription-service",
+      "to": "billing-service",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "fraud-service",
+      "to": "analytics-db",
+      "type": "database",
+      "criticality": "soft"
+    },
+    {
+      "from": "fraud-service",
+      "to": "ml-pipeline",
+      "type": "api_call",
+      "criticality": "soft"
+    },
+    {
+      "from": "analytics-service",
+      "to": "analytics-db",
+      "type": "database",
+      "criticality": "hard"
+    },
+    {
+      "from": "analytics-service",
+      "to": "data-lake",
+      "type": "api_call",
+      "criticality": "soft"
+    },
+    {
+      "from": "recommendation-service",
+      "to": "ml-pipeline",
+      "type": "api_call",
+      "criticality": "soft"
+    },
+    {
+      "from": "recommendation-service",
+      "to": "user-service",
+      "type": "api_call",
+      "criticality": "soft"
+    },
+    {
+      "from": "recommendation-service",
+      "to": "analytics-db",
+      "type": "database",
+      "criticality": "soft"
+    },
+    {
+      "from": "pricing-service",
+      "to": "discount-engine",
+      "type": "api_call",
+      "criticality": "soft"
+    },
+    {
+      "from": "api-gateway",
+      "to": "payments-api-v1",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "api-gateway",
+      "to": "user-service",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "api-gateway",
+      "to": "order-service",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "api-gateway",
+      "to": "auth-service",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "api-gateway",
+      "to": "load-balancer",
+      "type": "network",
+      "criticality": "hard"
+    },
+    {
+      "from": "mobile-api",
+      "to": "api-gateway",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "web-frontend",
+      "to": "api-gateway",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "admin-dashboard",
+      "to": "api-gateway",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "cart-service",
+      "to": "order-service",
+      "type": "api_call",
+      "criticality": "soft"
+    },
+    {
+      "from": "cart-service",
+      "to": "inventory-service",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "cart-service",
+      "to": "pricing-service",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "loyalty-service",
+      "to": "user-service",
+      "type": "api_call",
+      "criticality": "soft"
+    },
+    {
+      "from": "review-service",
+      "to": "user-service",
+      "type": "api_call",
+      "criticality": "soft"
+    },
+    {
+      "from": "etl-pipeline",
+      "to": "data-lake",
+      "type": "database",
+      "criticality": "hard"
+    },
+    {
+      "from": "etl-pipeline",
+      "to": "analytics-db",
+      "type": "database",
+      "criticality": "hard"
+    },
+    {
+      "from": "monitoring-service",
+      "to": "logging-service",
+      "type": "api_call",
+      "criticality": "soft"
+    },
+    {
+      "from": "settlement-service",
+      "to": "payments-api-v1",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "settlement-service",
+      "to": "currency-service",
+      "type": "api_call",
+      "criticality": "hard"
+    },
+    {
+      "from": "audit-log-service",
+      "to": "secrets-manager",
+      "type": "api_call",
+      "criticality": "soft"
+    },
+    {
+      "from": "cache-layer",
+      "to": "user-db",
+      "type": "cache",
+      "criticality": "soft"
+    },
+    {
+      "from": "cache-layer",
+      "to": "order-db",
+      "type": "cache",
+      "criticality": "soft"
+    },
+    {
+      "from": "message-queue",
+      "to": "webhook-service",
+      "type": "event",
+      "criticality": "soft"
+    },
+    {
+      "from": "message-queue",
+      "to": "notification-service",
+      "type": "event",
+      "criticality": "soft"
+    },
+    {
+      "from": "payments-api-v1",
+      "to": "monitoring-service",
+      "type": "observability",
+      "criticality": "soft"
+    },
+    {
+      "from": "payments-api-v1",
+      "to": "logging-service",
+      "type": "observability",
+      "criticality": "soft"
+    },
+    {
+      "from": "payments-api-v1",
+      "to": "audit-log-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "payments-api-v1",
+      "to": "feature-flag-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "payments-api-v1",
+      "to": "message-queue",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "payments-api-v1",
+      "to": "cache-layer",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "payments-api-v1",
+      "to": "secrets-manager",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "payments-api-v1",
+      "to": "encryption-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "payments-api-v2",
+      "to": "monitoring-service",
+      "type": "observability",
+      "criticality": "soft"
+    },
+    {
+      "from": "payments-api-v2",
+      "to": "logging-service",
+      "type": "observability",
+      "criticality": "soft"
+    },
+    {
+      "from": "payments-api-v2",
+      "to": "audit-log-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "payments-api-v2",
+      "to": "feature-flag-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "payments-api-v2",
+      "to": "message-queue",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "payments-api-v2",
+      "to": "cache-layer",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "payments-api-v2",
+      "to": "secrets-manager",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "payments-api-v2",
+      "to": "encryption-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "order-service",
+      "to": "monitoring-service",
+      "type": "observability",
+      "criticality": "soft"
+    },
+    {
+      "from": "order-service",
+      "to": "logging-service",
+      "type": "observability",
+      "criticality": "soft"
+    },
+    {
+      "from": "order-service",
+      "to": "audit-log-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "order-service",
+      "to": "feature-flag-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "order-service",
+      "to": "message-queue",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "order-service",
+      "to": "cache-layer",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "order-service",
+      "to": "secrets-manager",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "order-service",
+      "to": "encryption-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "order-db",
+      "to": "monitoring-service",
+      "type": "observability",
+      "criticality": "soft"
+    },
+    {
+      "from": "order-db",
+      "to": "logging-service",
+      "type": "observability",
+      "criticality": "soft"
+    },
+    {
+      "from": "order-db",
+      "to": "audit-log-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "order-db",
+      "to": "feature-flag-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "order-db",
+      "to": "message-queue",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "order-db",
+      "to": "cache-layer",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "order-db",
+      "to": "secrets-manager",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "order-db",
+      "to": "encryption-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "user-service",
+      "to": "monitoring-service",
+      "type": "observability",
+      "criticality": "soft"
+    },
+    {
+      "from": "user-service",
+      "to": "logging-service",
+      "type": "observability",
+      "criticality": "soft"
+    },
+    {
+      "from": "user-service",
+      "to": "audit-log-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "user-service",
+      "to": "feature-flag-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "user-service",
+      "to": "message-queue",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "user-service",
+      "to": "cache-layer",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "user-service",
+      "to": "secrets-manager",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "user-service",
+      "to": "encryption-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "auth-service",
+      "to": "monitoring-service",
+      "type": "observability",
+      "criticality": "soft"
+    },
+    {
+      "from": "auth-service",
+      "to": "logging-service",
+      "type": "observability",
+      "criticality": "soft"
+    },
+    {
+      "from": "auth-service",
+      "to": "audit-log-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "auth-service",
+      "to": "feature-flag-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "auth-service",
+      "to": "message-queue",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "auth-service",
+      "to": "cache-layer",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "webhook-service",
+      "to": "monitoring-service",
+      "type": "observability",
+      "criticality": "soft"
+    },
+    {
+      "from": "webhook-service",
+      "to": "logging-service",
+      "type": "observability",
+      "criticality": "soft"
+    },
+    {
+      "from": "webhook-service",
+      "to": "audit-log-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "webhook-service",
+      "to": "feature-flag-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "webhook-service",
+      "to": "cache-layer",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "webhook-service",
+      "to": "secrets-manager",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "webhook-service",
+      "to": "encryption-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "notification-service",
+      "to": "monitoring-service",
+      "type": "observability",
+      "criticality": "soft"
+    },
+    {
+      "from": "notification-service",
+      "to": "logging-service",
+      "type": "observability",
+      "criticality": "soft"
+    },
+    {
+      "from": "notification-service",
+      "to": "audit-log-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "notification-service",
+      "to": "feature-flag-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "notification-service",
+      "to": "message-queue",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "notification-service",
+      "to": "cache-layer",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "notification-service",
+      "to": "secrets-manager",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "notification-service",
+      "to": "encryption-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "inventory-service",
+      "to": "monitoring-service",
+      "type": "observability",
+      "criticality": "soft"
+    },
+    {
+      "from": "inventory-service",
+      "to": "logging-service",
+      "type": "observability",
+      "criticality": "soft"
+    },
+    {
+      "from": "inventory-service",
+      "to": "audit-log-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "inventory-service",
+      "to": "feature-flag-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "inventory-service",
+      "to": "message-queue",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "inventory-service",
+      "to": "cache-layer",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "inventory-service",
+      "to": "secrets-manager",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "inventory-service",
+      "to": "encryption-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "shipping-service",
+      "to": "monitoring-service",
+      "type": "observability",
+      "criticality": "soft"
+    },
+    {
+      "from": "shipping-service",
+      "to": "logging-service",
+      "type": "observability",
+      "criticality": "soft"
+    },
+    {
+      "from": "shipping-service",
+      "to": "audit-log-service",
+      "type": "platform",
+      "criticality": "soft"
+    },
+    {
+      "from": "shipping-service",
+      "to": "feature-flag-service",
+      "type": "platform",
+      "criticality": "soft"
+    }
+  ],
+  "teams": [
+    {
+      "name": "Payments Team",
+      "slack_channel": "#payments-alerts",
+      "oncall_rotation": "payments-oncall",
+      "escalation_contact": "payments-lead@company.com"
+    },
+    {
+      "name": "Orders Team",
+      "slack_channel": "#orders-alerts",
+      "oncall_rotation": "orders-oncall",
+      "escalation_contact": "orders-lead@company.com"
+    },
+    {
+      "name": "Auth Team",
+      "slack_channel": "#auth-alerts",
+      "oncall_rotation": "auth-oncall",
+      "escalation_contact": "auth-lead@company.com"
+    },
+    {
+      "name": "Platform Team",
+      "slack_channel": "#platform-alerts",
+      "oncall_rotation": "platform-oncall",
+      "escalation_contact": "platform-lead@company.com"
+    },
+    {
+      "name": "Data Team",
+      "slack_channel": "#data-alerts",
+      "oncall_rotation": "data-oncall",
+      "escalation_contact": "data-lead@company.com"
+    },
+    {
+      "name": "Security Team",
+      "slack_channel": "#security-alerts",
+      "oncall_rotation": "security-oncall",
+      "escalation_contact": "security-lead@company.com"
+    },
+    {
+      "name": "DevOps Team",
+      "slack_channel": "#devops-alerts",
+      "oncall_rotation": "devops-oncall",
+      "escalation_contact": "devops-lead@company.com"
+    },
+    {
+      "name": "Finance Team",
+      "slack_channel": "#finance-alerts",
+      "oncall_rotation": "finance-oncall",
+      "escalation_contact": "finance-lead@company.com"
+    },
+    {
+      "name": "Inventory Team",
+      "slack_channel": "#inventory-alerts",
+      "oncall_rotation": "inventory-oncall",
+      "escalation_contact": "inventory-lead@company.com"
+    },
+    {
+      "name": "Fulfillment Team",
+      "slack_channel": "#fulfillment-alerts",
+      "oncall_rotation": "fulfillment-oncall",
+      "escalation_contact": "fulfillment-lead@company.com"
+    },
+    {
+      "name": "Marketing Team",
+      "slack_channel": "#marketing-alerts",
+      "oncall_rotation": "marketing-oncall",
+      "escalation_contact": "marketing-lead@company.com"
+    },
+    {
+      "name": "ML Team",
+      "slack_channel": "#ml-alerts",
+      "oncall_rotation": "ml-oncall",
+      "escalation_contact": "ml-lead@company.com"
+    },
+    {
+      "name": "Mobile Team",
+      "slack_channel": "#mobile-alerts",
+      "oncall_rotation": "mobile-oncall",
+      "escalation_contact": "mobile-lead@company.com"
+    },
+    {
+      "name": "Web Team",
+      "slack_channel": "#web-alerts",
+      "oncall_rotation": "web-oncall",
+      "escalation_contact": "web-lead@company.com"
+    }
+  ]
+}

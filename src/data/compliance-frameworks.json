@@ -1,0 +1,234 @@
+{
+  "frameworks": {
+    "GDPR": {
+      "name": "General Data Protection Regulation",
+      "requirements": [
+        {
+          "id": "GDPR-1",
+          "name": "Data residency",
+          "description": "EU user data must remain in EU data centers",
+          "risk_level": "violation"
+        },
+        {
+          "id": "GDPR-2",
+          "name": "Right to erasure",
+          "description": "Users can request complete data deletion within 30 days",
+          "risk_level": "violation"
+        },
+        {
+          "id": "GDPR-3",
+          "name": "Data minimization",
+          "description": "Only collect data necessary for the service",
+          "risk_level": "at_risk"
+        },
+        {
+          "id": "GDPR-4",
+          "name": "Consent management",
+          "description": "Explicit user consent required for data processing",
+          "risk_level": "violation"
+        },
+        {
+          "id": "GDPR-5",
+          "name": "Breach notification",
+          "description": "Data breaches must be reported within 72 hours",
+          "risk_level": "violation"
+        },
+        {
+          "id": "GDPR-6",
+          "name": "Data retention limits",
+          "description": "Data cannot be retained indefinitely; must have defined retention period",
+          "risk_level": "at_risk"
+        },
+        {
+          "id": "GDPR-7",
+          "name": "Cross-border transfer",
+          "description": "Data transfer outside EU requires adequacy decision",
+          "risk_level": "violation"
+        },
+        {
+          "id": "GDPR-8",
+          "name": "Privacy by design",
+          "description": "Privacy must be built into systems by default",
+          "risk_level": "at_risk"
+        }
+      ],
+      "penalties": {
+        "max_fine_euro": 20000000,
+        "percent_revenue": 4
+      }
+    },
+    "SOC2": {
+      "name": "SOC 2 Type II",
+      "requirements": [
+        {
+          "id": "SOC2-1",
+          "name": "Access controls",
+          "description": "Role-based access with regular access reviews",
+          "risk_level": "violation"
+        },
+        {
+          "id": "SOC2-2",
+          "name": "Audit trail",
+          "description": "All system changes must be logged with user attribution",
+          "risk_level": "violation"
+        },
+        {
+          "id": "SOC2-3",
+          "name": "Change management",
+          "description": "All production changes require approval and testing",
+          "risk_level": "at_risk"
+        },
+        {
+          "id": "SOC2-4",
+          "name": "System monitoring",
+          "description": "Continuous monitoring with alerting for anomalies",
+          "risk_level": "at_risk"
+        },
+        {
+          "id": "SOC2-5",
+          "name": "Data backup",
+          "description": "Regular backups with tested recovery procedures",
+          "risk_level": "at_risk"
+        },
+        {
+          "id": "SOC2-6",
+          "name": "Encryption at rest",
+          "description": "Sensitive data encrypted at rest",
+          "risk_level": "violation"
+        },
+        {
+          "id": "SOC2-7",
+          "name": "Encryption in transit",
+          "description": "All data encrypted in transit with TLS 1.2+",
+          "risk_level": "violation"
+        },
+        {
+          "id": "SOC2-8",
+          "name": "Vendor management",
+          "description": "Third-party vendors must have security assessments",
+          "risk_level": "at_risk"
+        }
+      ],
+      "penalties": {
+        "audit_failure": "Loss of enterprise customers",
+        "remediation_cost_usd": 500000
+      }
+    },
+    "PCI-DSS": {
+      "name": "Payment Card Industry Data Security Standard",
+      "requirements": [
+        {
+          "id": "PCI-1",
+          "name": "Secure network",
+          "description": "Firewalls and network segmentation required",
+          "risk_level": "violation"
+        },
+        {
+          "id": "PCI-2",
+          "name": "Cardholder data protection",
+          "description": "PAN must be encrypted, never stored unencrypted",
+          "risk_level": "violation"
+        },
+        {
+          "id": "PCI-3",
+          "name": "Vulnerability management",
+          "description": "Regular security patches and anti-virus",
+          "risk_level": "at_risk"
+        },
+        {
+          "id": "PCI-4",
+          "name": "Access control measures",
+          "description": "Need-to-know basis for cardholder data access",
+          "risk_level": "violation"
+        },
+        {
+          "id": "PCI-5",
+          "name": "Network monitoring",
+          "description": "All network traffic to cardholder environment monitored",
+          "risk_level": "at_risk"
+        },
+        {
+          "id": "PCI-6",
+          "name": "Security policy",
+          "description": "Formal security policy maintained and followed",
+          "risk_level": "at_risk"
+        }
+      ],
+      "penalties": {
+        "monthly_fine_usd": 5000,
+        "max_fine_usd": 100000,
+        "card_brand_fines": "Transaction processing privileges revoked"
+      }
+    },
+    "HIPAA": {
+      "name": "Health Insurance Portability and Accountability Act",
+      "requirements": [
+        {
+          "id": "HIPAA-1",
+          "name": "PHI access controls",
+          "description": "Protected health information requires role-based access",
+          "risk_level": "violation"
+        },
+        {
+          "id": "HIPAA-2",
+          "name": "Audit controls",
+          "description": "All PHI access must be logged",
+          "risk_level": "violation"
+        },
+        {
+          "id": "HIPAA-3",
+          "name": "Data integrity",
+          "description": "Mechanisms to prevent unauthorized PHI alteration",
+          "risk_level": "violation"
+        },
+        {
+          "id": "HIPAA-4",
+          "name": "Transmission security",
+          "description": "PHI must be encrypted during transmission",
+          "risk_level": "violation"
+        }
+      ],
+      "penalties": {
+        "min_fine_usd": 100,
+        "max_fine_usd": 1500000,
+        "criminal_penalty": "Up to 10 years imprisonment"
+      }
+    }
+  },
+  "change_type_rules": {
+    "api_deprecation": {
+      "primary_frameworks": [
+        "SOC2",
+        "PCI-DSS"
+      ],
+      "risk_multiplier": 1.5
+    },
+    "policy_change": {
+      "primary_frameworks": [
+        "GDPR",
+        "SOC2"
+      ],
+      "risk_multiplier": 2.0
+    },
+    "data_migration": {
+      "primary_frameworks": [
+        "GDPR",
+        "HIPAA"
+      ],
+      "risk_multiplier": 2.5
+    },
+    "sla_change": {
+      "primary_frameworks": [
+        "SOC2"
+      ],
+      "risk_multiplier": 1.0
+    },
+    "workflow_change": {
+      "primary_frameworks": [
+        "SOC2",
+        "PCI-DSS"
+      ],
+      "risk_multiplier": 1.2
+    }
+  }
+}

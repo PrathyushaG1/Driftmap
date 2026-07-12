@@ -1,0 +1,15 @@
+[project]
+name = "driftmap"
+version = "0.1.0"
+description = "Enterprise Change Impact Engine"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = ["streamlit>=1.36,<2"]
+
+[dependency-groups]
+dev = ["pytest>=8.2,<9", "ruff>=0.12,<1"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra"

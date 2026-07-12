@@ -1,0 +1,199 @@
+{
+  "eval_scenarios": [
+    {
+      "id": "eval-001",
+      "name": "Deprecate Payments API v1",
+      "input": "Deprecate Payments API v1",
+      "change_type": "api_deprecation",
+      "expected": {
+        "affected_count": 9,
+        "critical_path_services": [
+          "order-service",
+          "billing-service",
+          "fraud-service"
+        ],
+        "sla_risk_count": 2,
+        "total_penalty_exposure": 15000,
+        "compliance_flag_count": 1,
+        "primary_frameworks": [
+          "PCI-DSS",
+          "SOC2"
+        ]
+      }
+    },
+    {
+      "id": "eval-002",
+      "name": "Change password policy to 16 characters",
+      "input": "Change password policy to 16 characters",
+      "change_type": "policy_change",
+      "expected": {
+        "affected_count": 3,
+        "critical_path_services": [
+          "auth-service",
+          "identity-provider"
+        ],
+        "sla_risk_count": 0,
+        "total_penalty_exposure": 0,
+        "compliance_flag_count": 2,
+        "primary_frameworks": [
+          "GDPR",
+          "SOC2"
+        ]
+      }
+    },
+    {
+      "id": "eval-003",
+      "name": "Update webhook timeout from 30s to 10s",
+      "input": "Update webhook timeout from 30s to 10s",
+      "change_type": "workflow_change",
+      "expected": {
+        "affected_count": 5,
+        "critical_path_services": [
+          "webhook-service",
+          "notification-service"
+        ],
+        "sla_risk_count": 1,
+        "total_penalty_exposure": 1000,
+        "compliance_flag_count": 0,
+        "primary_frameworks": [
+          "SOC2"
+        ]
+      }
+    },
+    {
+      "id": "eval-004",
+      "name": "Migrate user data to EU region",
+      "input": "Migrate user data to EU region",
+      "change_type": "data_migration",
+      "expected": {
+        "affected_count": 8,
+        "critical_path_services": [
+          "user-service",
+          "user-db"
+        ],
+        "sla_risk_count": 3,
+        "total_penalty_exposure": 18000,
+        "compliance_flag_count": 3,
+        "primary_frameworks": [
+          "GDPR",
+          "HIPAA"
+        ]
+      }
+    },
+    {
+      "id": "eval-005",
+      "name": "Add 2FA requirement for admin accounts",
+      "input": "Add 2FA requirement for admin accounts",
+      "change_type": "policy_change",
+      "expected": {
+        "affected_count": 4,
+        "critical_path_services": [
+          "auth-service",
+          "admin-dashboard"
+        ],
+        "sla_risk_count": 1,
+        "total_penalty_exposure": 5000,
+        "compliance_flag_count": 1,
+        "primary_frameworks": [
+          "SOC2"
+        ]
+      }
+    },
+    {
+      "id": "eval-006",
+      "name": "Change order fulfillment SLA from 24h to 48h",
+      "input": "Change order fulfillment SLA from 24h to 48h",
+      "change_type": "sla_change",
+      "expected": {
+        "affected_count": 6,
+        "critical_path_services": [
+          "shipping-service",
+          "order-service"
+        ],
+        "sla_risk_count": 4,
+        "total_penalty_exposure": 8000,
+        "compliance_flag_count": 0,
+        "primary_frameworks": [
+          "SOC2"
+        ]
+      }
+    },
+    {
+      "id": "eval-007",
+      "name": "Update tax calculation API version",
+      "input": "Update tax calculation API version",
+      "change_type": "api_deprecation",
+      "expected": {
+        "affected_count": 3,
+        "critical_path_services": [
+          "tax-calc-service",
+          "billing-service"
+        ],
+        "sla_risk_count": 2,
+        "total_penalty_exposure": 9000,
+        "compliance_flag_count": 2,
+        "primary_frameworks": [
+          "SOC2"
+        ]
+      }
+    },
+    {
+      "id": "eval-008",
+      "name": "Disable legacy mobile API endpoints",
+      "input": "Disable legacy mobile API endpoints",
+      "change_type": "api_deprecation",
+      "expected": {
+        "affected_count": 7,
+        "critical_path_services": [
+          "mobile-api",
+          "api-gateway"
+        ],
+        "sla_risk_count": 1,
+        "total_penalty_exposure": 3000,
+        "compliance_flag_count": 0,
+        "primary_frameworks": [
+          "SOC2"
+        ]
+      }
+    },
+    {
+      "id": "eval-009",
+      "name": "Change data retention to 90 days",
+      "input": "Change data retention to 90 days",
+      "change_type": "policy_change",
+      "expected": {
+        "affected_count": 5,
+        "critical_path_services": [
+          "analytics-db",
+          "data-lake"
+        ],
+        "sla_risk_count": 0,
+        "total_penalty_exposure": 0,
+        "compliance_flag_count": 3,
+        "primary_frameworks": [
+          "GDPR",
+          "HIPAA"
+        ]
+      }
+    },
+    {
+      "id": "eval-010",
+      "name": "Merge duplicate user accounts feature",
+      "input": "Merge duplicate user accounts feature",
+      "change_type": "workflow_change",
+      "expected": {
+        "affected_count": 4,
+        "critical_path_services": [
+          "user-service",
+          "user-db"
+        ],
+        "sla_risk_count": 1,
+        "total_penalty_exposure": 8000,
+        "compliance_flag_count": 1,
+        "primary_frameworks": [
+          "GDPR"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "generated_at": "2026-07-12T09:47:44.573819+00:00",
+  "scenarios": [
+    {
+      "id": "eval-001",
+      "name": "Deprecate Payments API v1",
+      "passed": true,
+      "checks": {
+        "affected_count": true,
+        "sla_risk_count": true,
+        "penalty_exposure": true,
+        "compliance_flags": true
+      },
+      "actual": {
+        "affected": 9,
+        "sla_risks": 2,
+        "penalty": 15000,
+        "compliance_flags": 1
+      },
+      "duration_seconds": 0.02
+    },
+    {
+      "id": "eval-002",
+      "name": "Change password policy to 16 characters",
+      "passed": true,
+      "checks": {
+        "affected_count": true,
+        "sla_risk_count": true,
+        "penalty_exposure": true,
+        "compliance_flags": true
+      },
+      "actual": {
+        "affected": 3,
+        "sla_risks": 0,
+        "penalty": 0,
+        "compliance_flags": 2
+      },
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "eval-003",
+      "name": "Update webhook timeout from 30s to 10s",
+      "passed": true,
+      "checks": {
+        "affected_count": true,
+        "sla_risk_count": true,
+        "penalty_exposure": true,
+        "compliance_flags": true
+      },
+      "actual": {
+        "affected": 5,
+        "sla_risks": 1,
+        "penalty": 1000,
+        "compliance_flags": 0
+      },
+      "duration_seconds": 0.031
+    },
+    {
+      "id": "eval-004",
+      "name": "Migrate user data to EU region",
+      "passed": true,
+      "checks": {
+        "affected_count": true,
+        "sla_risk_count": true,
+        "penalty_exposure": true,
+        "compliance_flags": true
+      },
+      "actual": {
+        "affected": 8,
+        "sla_risks": 3,
+        "penalty": 18000,
+        "compliance_flags": 3
+      },
+      "duration_seconds": 0.02
+    },
+    {
+      "id": "eval-005",
+      "name": "Add 2FA requirement for admin accounts",
+      "passed": true,
+      "checks": {
+        "affected_count": true,
+        "sla_risk_count": true,
+        "penalty_exposure": true,
+        "compliance_flags": true
+      },
+      "actual": {
+        "affected": 4,
+        "sla_risks": 1,
+        "penalty": 5000,
+        "compliance_flags": 1
+      },
+      "duration_seconds": 0.021
+    },
+    {
+      "id": "eval-006",
+      "name": "Change order fulfillment SLA from 24h to 48h",
+      "passed": true,
+      "checks": {
+        "affected_count": true,
+        "sla_risk_count": true,
+        "penalty_exposure": true,
+        "compliance_flags": true
+      },
+      "actual": {
+        "affected": 6,
+        "sla_risks": 4,
+        "penalty": 8000,
+        "compliance_flags": 0
+      },
+      "duration_seconds": 0.021
+    },
+    {
+      "id": "eval-007",
+      "name": "Update tax calculation API version",
+      "passed": true,
+      "checks": {
+        "affected_count": true,
+        "sla_risk_count": true,
+        "penalty_exposure": true,
+        "compliance_flags": true
+      },
+      "actual": {
+        "affected": 3,
+        "sla_risks": 2,
+        "penalty": 9000,
+        "compliance_flags": 2
+      },
+      "duration_seconds": 0.019
+    },
+    {
+      "id": "eval-008",
+      "name": "Disable legacy mobile API endpoints",
+      "passed": true,
+      "checks": {
+        "affected_count": true,
+        "sla_risk_count": true,
+        "penalty_exposure": true,
+        "compliance_flags": true
+      },
+      "actual": {
+        "affected": 7,
+        "sla_risks": 1,
+        "penalty": 3000,
+        "compliance_flags": 0
+      },
+      "duration_seconds": 0.017
+    },
+    {
+      "id": "eval-009",
+      "name": "Change data retention to 90 days",
+      "passed": true,
+      "checks": {
+        "affected_count": true,
+        "sla_risk_count": true,
+        "penalty_exposure": true,
+        "compliance_flags": true
+      },
+      "actual": {
+        "affected": 5,
+        "sla_risks": 0,
+        "penalty": 0,
+        "compliance_flags": 3
+      },
+      "duration_seconds": 0.017
+    },
+    {
+      "id": "eval-010",
+      "name": "Merge duplicate user accounts feature",
+      "passed": true,
+      "checks": {
+        "affected_count": true,
+        "sla_risk_count": true,
+        "penalty_exposure": true,
+        "compliance_flags": true
+      },
+      "actual": {
+        "affected": 4,
+        "sla_risks": 1,
+        "penalty": 8000,
+        "compliance_flags": 1
+      },
+      "duration_seconds": 0.027
+    }
+  ],
+  "summary": {
+    "passed": 10,
+    "total": 10,
+    "pass_rate": 1.0
+  }
+}

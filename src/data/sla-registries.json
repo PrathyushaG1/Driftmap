@@ -1,0 +1,94 @@
+{
+  "sla_definitions": {
+    "uptime_9999": {
+      "type": "uptime",
+      "commitment": "99.99%",
+      "penalty_per_hour": 10000,
+      "description": "Four nines uptime - critical financial services"
+    },
+    "uptime_9995": {
+      "type": "uptime",
+      "commitment": "99.95%",
+      "penalty_per_hour": 8000,
+      "description": "High availability database"
+    },
+    "uptime_999": {
+      "type": "uptime",
+      "commitment": "99.9%",
+      "penalty_per_hour": 5000,
+      "description": "Standard high availability"
+    },
+    "uptime_995": {
+      "type": "uptime",
+      "commitment": "99.5%",
+      "penalty_per_hour": 1000,
+      "description": "Best effort notification service"
+    },
+    "response_200ms": {
+      "type": "response_time",
+      "commitment": "<200ms p99",
+      "penalty_per_hour": 5000,
+      "description": "Low latency API response"
+    },
+    "response_50ms": {
+      "type": "response_time",
+      "commitment": "<50ms p99",
+      "penalty_per_hour": 5000,
+      "description": "Gateway latency requirement"
+    },
+    "response_100ms": {
+      "type": "response_time",
+      "commitment": "<100ms p99",
+      "penalty_per_hour": 1000,
+      "description": "Search response time"
+    },
+    "response_30s": {
+      "type": "response_time",
+      "commitment": "<30s timeout",
+      "penalty_per_hour": 1000,
+      "description": "Webhook timeout SLA"
+    },
+    "response_24h": {
+      "type": "response_time",
+      "commitment": "<24h fulfillment",
+      "penalty_per_hour": 2000,
+      "description": "Shipping fulfillment SLA"
+    },
+    "response_48h": {
+      "type": "response_time",
+      "commitment": "<48h processing",
+      "penalty_per_hour": 2000,
+      "description": "Refund processing SLA"
+    },
+    "response_t2": {
+      "type": "response_time",
+      "commitment": "<T+2 settlement",
+      "penalty_per_hour": 3000,
+      "description": "Payment settlement SLA"
+    },
+    "throughput_1000": {
+      "type": "throughput",
+      "commitment": "1000 TPS",
+      "penalty_per_hour": 2000,
+      "description": "Order processing throughput"
+    }
+  },
+  "approval_thresholds": {
+    "low": {
+      "max_penalty": 5000,
+      "approver": "Team Lead"
+    },
+    "medium": {
+      "max_penalty": 20000,
+      "approver": "Engineering Manager"
+    },
+    "high": {
+      "max_penalty": 50000,
+      "approver": "VP Engineering"
+    },
+    "critical": {
+      "max_penalty": 100000,
+      "approver": "CTO"
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "patterns": [
+    {
+      "id": "payments-v1-deprecation",
+      "match": ["deprecat.*payments api v1", "retire.*payments api v1"],
+      "anchor": "payments-api-v1",
+      "change_type": "api_deprecation",
+      "affected": ["order-service", "billing-service", "fraud-service", "payment-gateway", "order-db", "inventory-service", "shipping-service", "notification-service", "tax-calc-service"],
+      "critical": ["order-service", "billing-service", "fraud-service"],
+      "sla_risks": [
+        {"service_id": "payments-api-v1", "sla_type": "response_time", "risk_level": "breach_likely", "penalty": 5000},
+        {"service_id": "payment-gateway", "sla_type": "uptime", "risk_level": "at_risk", "penalty": 10000}
+      ],
+      "compliance": [{"framework_key": "PCI-DSS", "requirement_id": "PCI-2", "risk_level": "at_risk"}]
+    },
+    {
+      "id": "password-policy",
+      "match": ["password policy.*16"],
+      "anchor": "auth-service",
+      "change_type": "policy_change",
+      "affected": ["auth-service", "identity-provider", "user-service"],
+      "critical": ["auth-service", "identity-provider"],
+      "sla_risks": [],
+      "compliance": [
+        {"framework_key": "GDPR", "requirement_id": "GDPR-8", "risk_level": "at_risk"},
+        {"framework_key": "SOC2", "requirement_id": "SOC2-1", "risk_level": "violation"}
+      ]
+    },
+    {
+      "id": "webhook-timeout",
+      "match": ["webhook timeout.*10"],
+      "anchor": "webhook-service",
+      "change_type": "workflow_change",
+      "affected": ["webhook-service", "message-queue", "notification-service", "email-service", "sms-service"],
+      "critical": ["webhook-service", "notification-service"],
+      "sla_risks": [{"service_id": "webhook-service", "sla_type": "response_time", "risk_level": "at_risk", "penalty": 1000}],
+      "compliance": []
+    },
+    {
+      "id": "user-eu-migration",
+      "match": ["migrat.*user data.*eu"],
+      "anchor": "user-service",
+      "change_type": "data_migration",
+      "affected": ["user-service", "user-db", "identity-provider", "auth-service", "secrets-manager", "encryption-service", "audit-log-service", "analytics-db"],
+      "critical": ["user-service", "user-db"],
+      "sla_risks": [
+        {"service_id": "user-service", "sla_type": "uptime", "risk_level": "at_risk", "penalty": 5000},
+        {"service_id": "user-db", "sla_type": "uptime", "risk_level": "breach_likely", "penalty": 8000},
+        {"service_id": "auth-service", "sla_type": "uptime", "risk_level": "monitored", "penalty": 5000}
+      ],
+      "compliance": [
+        {"framework_key": "GDPR", "requirement_id": "GDPR-1", "risk_level": "violation"},
+        {"framework_key": "GDPR", "requirement_id": "GDPR-7", "risk_level": "violation"},
+        {"framework_key": "HIPAA", "requirement_id": "HIPAA-4", "risk_level": "at_risk"}
+      ]
+    },
+    {
+      "id": "admin-2fa",
+      "match": ["2fa.*admin", "admin.*2fa"],
+      "anchor": "auth-service",
+      "change_type": "policy_change",
+      "affected": ["auth-service", "admin-dashboard", "identity-provider", "secrets-manager"],
+      "critical": ["auth-service", "admin-dashboard"],
+      "sla_risks": [{"service_id": "auth-service", "sla_type": "uptime", "risk_level": "monitored", "penalty": 5000}],
+      "compliance": [{"framework_key": "SOC2", "requirement_id": "SOC2-1", "risk_level": "at_risk"}]
+    },
+    {
+      "id": "fulfillment-sla",
+      "match": ["fulfillment sla.*24h.*48h"],
+      "anchor": "shipping-service",
+      "change_type": "sla_change",
+      "affected": ["shipping-service", "order-service", "inventory-service", "notification-service", "order-db", "web-frontend"],
+      "critical": ["shipping-service", "order-service"],
+      "sla_risks": [
+        {"service_id": "shipping-service", "sla_type": "response_time", "risk_level": "breach_likely", "penalty": 2000},
+        {"service_id": "order-service", "sla_type": "uptime", "risk_level": "at_risk", "penalty": 2000},
+        {"service_id": "inventory-service", "sla_type": "uptime", "risk_level": "at_risk", "penalty": 2000},
+        {"service_id": "notification-service", "sla_type": "uptime", "risk_level": "monitored", "penalty": 2000}
+      ],
+      "compliance": []
+    },
+    {
+      "id": "tax-api-version",
+      "match": ["tax calculation api version", "tax.*api version"],
+      "anchor": "tax-calc-service",
+      "change_type": "api_deprecation",
+      "affected": ["tax-calc-service", "billing-service", "order-service"],
+      "critical": ["tax-calc-service", "billing-service"],
+      "sla_risks": [
+        {"service_id": "tax-calc-service", "sla_type": "uptime", "risk_level": "at_risk", "penalty": 4000},
+        {"service_id": "billing-service", "sla_type": "uptime", "risk_level": "at_risk", "penalty": 5000}
+      ],
+      "compliance": [
+        {"framework_key": "SOC2", "requirement_id": "SOC2-3", "risk_level": "at_risk"},
+        {"framework_key": "SOC2", "requirement_id": "SOC2-2", "risk_level": "at_risk"}
+      ]
+    },
+    {
+      "id": "legacy-mobile-api",
+      "match": ["disable.*legacy mobile api"],
+      "anchor": "mobile-api",
+      "change_type": "api_deprecation",
+      "affected": ["mobile-api", "api-gateway", "payments-api-v1", "user-service", "order-service", "auth-service", "load-balancer"],
+      "critical": ["mobile-api", "api-gateway"],
+      "sla_risks": [{"service_id": "mobile-api", "sla_type": "uptime", "risk_level": "at_risk", "penalty": 3000}],
+      "compliance": []
+    },
+    {
+      "id": "retention-90",
+      "match": ["retention.*90 days"],
+      "anchor": "analytics-db",
+      "change_type": "policy_change",
+      "affected": ["analytics-db", "data-lake", "etl-pipeline", "analytics-service", "reporting-service"],
+      "critical": ["analytics-db", "data-lake"],
+      "sla_risks": [],
+      "compliance": [
+        {"framework_key": "GDPR", "requirement_id": "GDPR-2", "risk_level": "violation"},
+        {"framework_key": "GDPR", "requirement_id": "GDPR-6", "risk_level": "at_risk"},
+        {"framework_key": "HIPAA", "requirement_id": "HIPAA-2", "risk_level": "at_risk"}
+      ]
+    },
+    {
+      "id": "merge-users",
+      "match": ["merge duplicate user accounts"],
+      "anchor": "user-service",
+      "change_type": "workflow_change",
+      "affected": ["user-service", "user-db", "auth-service", "audit-log-service"],
+      "critical": ["user-service", "user-db"],
+      "sla_risks": [{"service_id": "user-db", "sla_type": "uptime", "risk_level": "at_risk", "penalty": 8000}],
+      "compliance": [{"framework_key": "GDPR", "requirement_id": "GDPR-4", "risk_level": "violation"}]
+    }
+  ]
+}
