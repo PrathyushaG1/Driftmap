@@ -2,120 +2,186 @@
 
 > **See every drift before it becomes a disaster.**
 
-DRIFTMAP is an end-to-end Enterprise Change Impact Engine. Five cooperating agents replace the manual Engineering Change Management review: one sentence becomes a dependency blast radius, contractual exposure, compliance controls, a written report, and an optional spoken briefing.
+DRIFTMAP is an enterprise change-impact agency. A manager agent coordinates four specialists to turn one proposed change into a technical blast radius, contractual exposure, regulatory controls, accountable owners, and an executive briefing.
 
-## What works
+The product now ships as a **modern Next.js command center backed by a FastAPI service**. The original Streamlit interface has been removed.
 
-- **Orchestrator** classifies intent, chooses an analysis plan, delegates, and quality-checks results.
-- **Discovery** traverses a validated graph of **52 services and 134 dependencies**.
-- **SLA Guardian** identifies contractual risks, dollar exposure, mitigations, and approval levels.
-- **Compliance** maps changes to GDPR, SOC 2, PCI-DSS, and HIPAA controls.
-- **Reporter** produces Markdown and spoken briefing text; ElevenLabs MP3 requires configuration and explicit consent for each run.
-- **Observability** writes a JSONL trace and run metadata with step, latency, token, and estimated cost data.
-- **Management console** supports change input, demo scenarios, detailed results, trace inspection, and session history.
-- **Evaluation** contains 10 named scenarios; the checked-in evaluator writes machine-readable evidence.
+## Product capabilities
+
+- **Orchestrator** classifies change intent, builds the work plan, delegates, and applies a fail-closed decision gate.
+- **Discovery** traverses callers and runtime dependencies across **52 services and 134 edges**.
+- **SLA Guardian** uses the configured registry to calculate exposure and accountable approval level.
+- **Compliance** maps changes to GDPR, SOC 2, PCI-DSS, and HIPAA controls without weakening source-framework severity.
+- **Reporter** produces written and spoken-text briefings; ElevenLabs requires explicit per-run consent.
+- **FastAPI** exposes typed analysis, catalog, health, and durable run-history endpoints.
+- **Next.js 16** provides the responsive management UI, dependency map, risk workspace, trace timeline, history, and robust loading/error states.
+- **JSONL observability** records agent handoffs, latency, token estimates, cost estimates, and quality-gate status.
 
 ## Architecture
 
 ```text
-User / Streamlit console
-          │
-          ▼
-  Orchestrator Agent
-     ├── Discovery Agent ── dependency graph
-     ├── SLA Guardian ───── contractual registry   ┐ parallel
-     ├── Compliance Agent ─ regulatory controls    ┘
-     └── Reporter Agent ─── Markdown + speech + optional MP3
-          │
-          ├── JSONL trace + metadata
-          └── dashboard / run history
+Browser
+  │
+  ▼
+Next.js 16 UI (:8501)
+  │ same-origin /api/backend/* proxy
+  ▼
+FastAPI (:8000)
+  │
+  ├── Orchestrator
+  │    ├── Discovery ───────── dependency-graph.json
+  │    ├── SLA Guardian ────── sla-registries.json
+  │    ├── Compliance ──────── compliance-frameworks.json
+  │    └── Reporter ────────── text + optional ElevenLabs MP3
+  │
+  ├── logs/api/*.jsonl
+  └── logs/results/*.json ──── durable run history
 ```
 
-Curated enterprise policies in `src/data/change-patterns.json` make common changes deterministic and explainable. Generic changes traverse both callers and runtime dependencies. Unresolved services fail closed with a **manual validation required** decision instead of a false approval.
+The browser never needs the backend host directly. Next.js proxies API calls server-side through `/api/backend/*`, avoiding cross-origin drift between development, tunnel, and hosted deployments.
 
-## Quick start
+## Design system
 
-Requires Python 3.11 or 3.12 and [uv](https://docs.astral.sh/uv/). The repository pins Python 3.11 for reliable Streamlit testing on Windows.
+`DESIGN.md` follows Google’s open DESIGN.md specification and is validated with `@google/design.md`. It defines:
+
+- dark-native operations surfaces;
+- Inter and JetBrains Mono typography;
+- violet interaction color with semantic risk colors;
+- WCAG-oriented contrast rules;
+- responsive shell, metric, graph, decision, risk, and trace patterns;
+- explicit operational do/don’t guidance.
+
+Validate it with:
+
+```bash
+npx -y @google/design.md lint DESIGN.md
+```
+
+## Prerequisites
+
+- Python 3.11 or 3.12
+- [uv](https://docs.astral.sh/uv/)
+- Node.js 20+
+- npm 10+
+
+## Install
 
 ```bash
 uv sync --dev
-uv run streamlit run src/dashboard/app.py
+cd frontend
+npm install
+npm run build
+cd ..
 ```
 
-Open <http://localhost:8501>, keep **Deprecate Payments API v1**, and select **Analyze impact**.
+## Run the complete product
 
-### Deployment access control
-
-Set an access token before exposing the dashboard outside a trusted local network:
+After the frontend has been built:
 
 ```bash
-export DRIFTMAP_ACCESS_TOKEN='replace-with-a-long-random-token'
-uv run streamlit run src/dashboard/app.py
+bash scripts/start.sh
 ```
 
-When configured, the dashboard reveals no topology or reports until the token is entered. Place production deployments behind TLS and an identity-aware proxy as an additional boundary.
+Open <http://localhost:8501>.
 
-### Optional voice audio
-
-Spoken report text always works. To synthesize MP3 audio:
+For separate development processes:
 
 ```bash
-export ELEVENLABS_API_KEY='your-key'
+# terminal 1 — API
+uv run uvicorn src.api.app:app --reload --host 127.0.0.1 --port 8000
+
+# terminal 2 — Next.js
+cd frontend
+npm run dev -- --hostname 127.0.0.1 --port 8501
 ```
 
-The integration uses ElevenLabs' multilingual v2 model and fails safely to text if the key or service is unavailable. Audio is off by default even when a key exists; the operator must opt in for each analysis because its summary is sent to ElevenLabs.
+## API
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `GET` | `/api/health` | Service and graph health |
+| `GET` | `/api/catalog` | Graph statistics, agents, demo scenarios |
+| `POST` | `/api/analyze` | Execute the five-agent pipeline |
+| `GET` | `/api/runs` | List durable analysis summaries |
+| `GET` | `/api/runs/{run_id}` | Retrieve a complete prior run |
+| `GET` | `/api/docs` | OpenAPI UI on the backend |
+
+Example:
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/analyze \
+  -H 'Content-Type: application/json' \
+  -d '{"change_description":"Deprecate Payments API v1"}'
+```
+
+Input is limited to 2,000 characters. Unresolved services return `manual_validation_required`; they never receive a false approval.
 
 ## Verification
 
 ```bash
-# Full automated suite (engine + 10 eval contracts + dashboard result contract)
+# Python engine + API + 10 evaluation contracts
 uv run pytest -q
-
-# Static quality gate
 uv run ruff check src tests scripts verification.py
-
-# Golden demo path
 uv run python verification.py
-
-# Named eval suite with evidence artifact
 uv run python scripts/run_eval.py
+
+# Next.js
+cd frontend
+npm run typecheck
+npm run lint
+npm test
+npm run build
+npm audit --omit=dev
 ```
 
-Evaluation evidence is written to `proof/eval-results.json`. Runtime traces are written to `logs/run_<id>.jsonl` with matching metadata files.
+Evaluation evidence is written to `proof/eval-results.json`.
 
-## Golden scenario contract
+## Golden scenario
 
 `Deprecate Payments API v1` returns:
 
-- 9 affected systems
-- 2 SLA risks
-- $15,000 penalty exposure
-- 1 PCI-DSS compliance flag
-- written and spoken reports
-- a 10-step observable agent trace
+- 9 affected systems;
+- 2 SLA risks;
+- $15,000 modeled penalty exposure;
+- 1 blocking PCI-DSS control;
+- written and spoken-text reports;
+- a 10-step observable agent trace.
 
-## Project layout
+## Environment
+
+See `.env.example`.
+
+- `DRIFTMAP_BACKEND_URL` — Next.js server-side proxy target.
+- `DRIFTMAP_CORS_ORIGINS` — allowed direct-browser API origins.
+- `ELEVENLABS_API_KEY` — optional; audio remains off unless the request explicitly allows external TTS.
+- `API_PORT` / `PORT` — backend and frontend ports.
+
+## Repository layout
 
 ```text
+DESIGN.md                 Google DESIGN.md visual specification
+frontend/                 Next.js 16 application
+  app/                    App Router shell and global design system
+  components/             Product console and dependency graph
+  lib/                    Typed API client, contracts, presentation logic
 src/
-  agents/       orchestrator + four specialists
-  dashboard/    Streamlit management console
-  data/         graph, registries, controls, policies, eval set
-  utils/        shared context, graph, logs, costs, voice
-scripts/        evaluation runner
-proof/          generated evaluation evidence
-tests/          unit, acceptance, eval, and dashboard tests
-verification.py golden-path smoke test
+  agents/                 Manager and four specialists
+  api/                    FastAPI application and durable run repository
+  data/                   Graph, registries, controls, patterns, eval set
+  utils/                  Shared context, logging, costs, graph, voice
+scripts/start.sh          Starts API + production Next.js together
+tests/                    Engine, governance, API, and evaluation tests
+proof/eval-results.json   Reproducible evaluation evidence
 ```
+
+## Security and data handling
+
+- Unknown services fail closed.
+- Approval routing comes from the SLA registry.
+- Secret-like values are redacted before trace persistence.
+- External voice synthesis is disabled by default and requires explicit consent.
+- Put permanent internet deployments behind TLS and an identity-aware access layer.
 
 ## Cost semantics
 
-This prototype's analysis is deterministic and invokes no LLM API. The dashboard reports **estimated equivalent model cost** for scoring/observability and labels that basis explicitly. ElevenLabs is the only optional paid network call.
-
-## Demo flow
-
-1. Enter **Deprecate Payments API v1**.
-2. Show the five-agent execution status and 9-system blast radius.
-3. Open the spoken briefing; play audio when ElevenLabs is configured.
-4. Show SLA exposure, PCI control, and the agent trace.
-5. Run **Change password policy to 16 characters** to demonstrate a distinct compliance-heavy route.
+The current analysis engine is deterministic and does not call an LLM API. Displayed model cost is an explicitly labeled equivalent estimate for observability and benchmark scoring. ElevenLabs is the only optional paid external call.
