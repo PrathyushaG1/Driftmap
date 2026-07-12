@@ -76,11 +76,16 @@ cd ..
 
 ## Run the complete product
 
-After the frontend has been built:
+The production supervisor installs/builds the frontend when needed, fingerprints the
+backend proxy target, waits for FastAPI readiness, and terminates the web process if
+either service exits:
 
 ```bash
 bash scripts/start.sh
 ```
+
+`uv run python scripts/serve.py` is the equivalent cross-platform command used by
+the `Procfile`.
 
 Open <http://localhost:8501>.
 

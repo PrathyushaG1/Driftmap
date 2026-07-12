@@ -1,1 +1,1 @@
-web: bash scripts/start.sh
+web: uv run python scripts/serve.py

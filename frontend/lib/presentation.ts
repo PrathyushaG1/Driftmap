@@ -6,6 +6,13 @@ export type DecisionStatus =
   | string;
 
 export type Tone = "danger" | "warning" | "success" | "neutral";
+export type ConnectionStatus = "connecting" | "connected" | "offline";
+
+export function connectionCopy(status: ConnectionStatus): { label: string; live: boolean } {
+  if (status === "connected") return { label: "API connected", live: true };
+  if (status === "offline") return { label: "API unavailable", live: false };
+  return { label: "Connecting to API", live: false };
+}
 
 export function formatCurrency(value: number): string {
   return new Intl.NumberFormat("en-US", {

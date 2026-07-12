@@ -30,14 +30,14 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { analyzeChange, getCatalog, getRun, getRuns } from "@/lib/api";
-import { decisionCopy, formatCost, formatCurrency, severityRank } from "@/lib/presentation";
+import { connectionCopy, decisionCopy, formatCost, formatCurrency, severityRank, type ConnectionStatus } from "@/lib/presentation";
 import type { AnalysisResult, Catalog, RunSummary } from "@/lib/types";
 import { ImpactGraph } from "./impact-graph";
 
 const fallbackCatalog: Catalog = {
-  graph: { services: 52, dependencies: 134, teams: [] },
+  graph: { services: 0, dependencies: 0, teams: [] },
   agents: ["Orchestrator", "Discovery", "SLA Guardian", "Compliance", "Reporter"],
   scenarios: [
     { id: "demo-1", name: "Payments API deprecation", input: "Deprecate Payments API v1" },
@@ -85,9 +85,9 @@ function EmptyWorkspace({ catalog }: { catalog: Catalog }) {
       <h2>Your change intelligence workspace</h2>
       <p>Describe a proposed change to map the technical blast radius, contractual exposure, regulatory controls, and accountable owners.</p>
       <div className="capability-grid">
-        <div><Boxes size={18} /><strong>{catalog.graph.services}</strong><span>services indexed</span></div>
-        <div><GitBranch size={18} /><strong>{catalog.graph.dependencies}</strong><span>dependency edges</span></div>
-        <div><Users size={18} /><strong>{catalog.graph.teams.length || 14}</strong><span>owner teams</span></div>
+        <div><Boxes size={18} /><strong>{catalog.graph.services || "—"}</strong><span>services indexed</span></div>
+        <div><GitBranch size={18} /><strong>{catalog.graph.dependencies || "—"}</strong><span>dependency edges</span></div>
+        <div><Users size={18} /><strong>{catalog.graph.teams.length || "—"}</strong><span>owner teams</span></div>
         <div><BrainCircuit size={18} /><strong>{catalog.agents.length}</strong><span>specialist agents</span></div>
       </div>
     </section>
@@ -177,31 +177,46 @@ export function DriftmapConsole() {
   const [loading, setLoading] = useState(false);
   const [loadingRun, setLoadingRun] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [connectionStatus, setConnectionStatus] = useState<ConnectionStatus>("connecting");
   const [mobileNav, setMobileNav] = useState(false);
+  const historyRequest = useRef(0);
 
-  useEffect(() => {
-    let mounted = true;
-    Promise.all([getCatalog(), getRuns()]).then(([nextCatalog, nextRuns]) => {
-      if (!mounted) return;
+  const connect = useCallback(async () => {
+    try {
+      const [nextCatalog, nextRuns] = await Promise.all([getCatalog(), getRuns()]);
       setCatalog(nextCatalog);
       setRuns(nextRuns);
-    }).catch(() => { /* fallback catalog keeps the UI usable while backend starts */ });
-    return () => { mounted = false; };
+      setConnectionStatus("connected");
+      setNotice(null);
+    } catch {
+      setConnectionStatus("offline");
+      setNotice("The analysis API is unavailable. Retry when the backend is healthy.");
+    }
   }, []);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => { void connect(); }, 0);
+    return () => window.clearTimeout(timer);
+  }, [connect]);
 
   async function analyze() {
     const description = change.trim();
     if (!description || loading) return;
     setLoading(true);
     setError(null);
+    setNotice(null);
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 45_000);
     try {
       const analysis = await analyzeChange(description, controller.signal);
       setResult(analysis);
+      setConnectionStatus("connected");
       setActiveTab("map");
-      setRuns(await getRuns());
+      try { setRuns(await getRuns()); }
+      catch { setNotice("Analysis completed, but run history could not be refreshed."); }
     } catch (caught) {
+      setConnectionStatus("offline");
       setError(caught instanceof Error && caught.name === "AbortError" ? "Analysis timed out. The backend may be unavailable." : caught instanceof Error ? caught.message : "Analysis failed.");
     } finally {
       window.clearTimeout(timeout);
@@ -210,14 +225,22 @@ export function DriftmapConsole() {
   }
 
   async function loadRun(runId: string) {
+    const requestId = ++historyRequest.current;
     setLoadingRun(runId);
     setError(null);
-    try { setResult(await getRun(runId)); setMobileNav(false); }
-    catch (caught) { setError(caught instanceof Error ? caught.message : "Could not load run."); }
-    finally { setLoadingRun(null); }
+    try {
+      const selected = await getRun(runId);
+      if (requestId !== historyRequest.current) return;
+      setResult(selected);
+      setMobileNav(false);
+      setConnectionStatus("connected");
+    }
+    catch (caught) { if (requestId === historyRequest.current) setError(caught instanceof Error ? caught.message : "Could not load run."); }
+    finally { if (requestId === historyRequest.current) setLoadingRun(null); }
   }
 
   const decision = result ? decisionCopy(result.context.decision_status) : null;
+  const connection = connectionCopy(connectionStatus);
 
   return (
     <div className="app-shell">
@@ -226,13 +249,13 @@ export function DriftmapConsole() {
         <nav className="nav-links"><button className="nav-active"><Sparkles size={16} />Analyze change</button><a href="https://github.com/PrathyushaG1/Driftmap" target="_blank" rel="noreferrer"><Database size={16} />Service catalog<ExternalLink size={12} /></a></nav>
         <div className="sidebar-section"><p>Agency</p>{catalog.agents.map((agent) => <AgentStatus key={agent} name={agent} active={loading} />)}</div>
         <div className="sidebar-section history-section"><div className="section-title"><p>Recent runs</p><History size={13} /></div><div className="run-list">{runs.length ? runs.map((run) => <button key={run.run_id} onClick={() => loadRun(run.run_id)} className={result?.run_id === run.run_id ? "run-active" : ""}><span className={`run-tone tone-${decisionCopy(run.decision_status).tone}`} /> <div><strong>{run.change_description}</strong><span>{run.affected} systems · {formatCurrency(run.penalty)}</span></div>{loadingRun === run.run_id ? <LoaderCircle className="spin" size={13} /> : <ChevronRight size={13} />}</button>) : <div className="no-runs">No completed runs yet.</div>}</div></div>
-        <div className="sidebar-footer"><Radio size={13} /><span>API connected</span><code>v0.2</code></div>
+        <div className={`sidebar-footer ${connection.live ? "" : "connection-offline"}`}><Radio size={13} /><span>{connection.label}</span><code>v0.2</code></div>
       </aside>
 
       {mobileNav && <button className="sidebar-scrim" onClick={() => setMobileNav(false)} aria-label="Close navigation overlay" />}
 
       <main className="main-area">
-        <header className="topbar"><button className="menu-button" onClick={() => setMobileNav(true)} aria-label="Open navigation"><Menu size={19} /></button><div><span className="live-dot" />Enterprise graph live</div><div className="topbar-stats"><span>{catalog.graph.services} services</span><span>{catalog.graph.dependencies} edges</span><a href="/api/backend/docs" target="_blank">API docs <ExternalLink size={12} /></a></div></header>
+        <header className="topbar"><button className="menu-button" onClick={() => setMobileNav(true)} aria-label="Open navigation"><Menu size={19} /></button><div><span className={`live-dot ${connection.live ? "" : "live-dot-offline"}`} />{connection.live ? "Enterprise graph live" : connection.label}</div><div className="topbar-stats">{connection.live ? <><span>{catalog.graph.services} services</span><span>{catalog.graph.dependencies} edges</span></> : <button className="retry-button" onClick={() => void connect()}><RefreshCw size={12} />Retry</button>}<a href="/api/backend/docs" target="_blank">API docs <ExternalLink size={12} /></a></div></header>
 
         <div className="workspace">
           <section className="hero-copy"><p className="eyebrow"><span>◈</span> Enterprise change intelligence</p><h1>Know what breaks<br />before you ship.</h1><p>Map technical dependencies, contractual exposure, compliance controls, and accountable teams from one proposed change.</p></section>
@@ -245,6 +268,7 @@ export function DriftmapConsole() {
           </section>
 
           {error && <div className="error-banner" role="alert"><AlertTriangle size={18} /><span>{error}</span><button onClick={() => setError(null)}><X size={15} /></button></div>}
+          {notice && <div className="notice-banner" role="status"><AlertTriangle size={18} /><span>{notice}</span><button onClick={() => setNotice(null)}><X size={15} /></button></div>}
           {loading && <LoadingAgency />}
 
           {!loading && !result && <EmptyWorkspace catalog={catalog} />}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decisionCopy, formatCost, formatCurrency, severityRank } from "./presentation";
+import { connectionCopy, decisionCopy, formatCost, formatCurrency, severityRank } from "./presentation";
 
 describe("presentation contract", () => {
   it("formats enterprise exposure consistently", () => {
@@ -26,5 +26,11 @@ describe("presentation contract", () => {
       "medium",
       "low",
     ]);
+  });
+
+  it("never labels an unavailable backend as connected", () => {
+    expect(connectionCopy("connecting")).toEqual({ label: "Connecting to API", live: false });
+    expect(connectionCopy("offline")).toEqual({ label: "API unavailable", live: false });
+    expect(connectionCopy("connected")).toEqual({ label: "API connected", live: true });
   });
 });
