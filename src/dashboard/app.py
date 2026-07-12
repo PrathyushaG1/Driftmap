@@ -153,7 +153,7 @@ def render_result(result: dict) -> None:
                 "Service": item["service_name"], "Severity": item["impact_severity"].upper(),
                 "Team": item["team_owner"], "Distance": item["distance_from_change"],
                 "Dependency": item["dependency_type"], "Path": " → ".join(item["impact_path"]),
-            } for item in ctx["affected_systems"]], use_container_width=True, hide_index=True)
+            } for item in ctx["affected_systems"]], width="stretch", hide_index=True)
             if ctx["critical_path_services"]:
                 st.warning("Critical path: " + " · ".join(ctx["critical_path_services"]))
         else:
@@ -187,6 +187,9 @@ def render_result(result: dict) -> None:
 
 def main() -> None:
     configured_token = os.getenv("DRIFTMAP_ACCESS_TOKEN")
+    if os.getenv("PORT") and not configured_token:
+        st.error("Deployment blocked: configure DRIFTMAP_ACCESS_TOKEN before exposing this dashboard.")
+        st.stop()
     if configured_token:
         supplied_token = st.text_input("Access token", type="password", help="Required for deployed instances")
         if not access_allowed(configured_token, supplied_token):
@@ -212,9 +215,9 @@ def main() -> None:
         help="Off by default. When enabled, the change summary is sent to ElevenLabs for MP3 synthesis.",
     )
     c1, c2, _ = st.columns([1, 1, 5])
-    if c1.button("Analyze impact", type="primary", use_container_width=True):
+    if c1.button("Analyze impact", type="primary", width="stretch"):
         run(st.session_state.change)
-    if c2.button("Clear", use_container_width=True):
+    if c2.button("Clear", width="stretch"):
         st.session_state.result = None
         st.rerun()
     if st.session_state.result:

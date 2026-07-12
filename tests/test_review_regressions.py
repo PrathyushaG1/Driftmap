@@ -59,3 +59,11 @@ def test_deployment_access_token_is_checked_with_fail_closed_semantics():
     assert access_allowed(configured_token="correct-horse", supplied_token="correct-horse") is True
     assert access_allowed(configured_token="correct-horse", supplied_token="wrong") is False
     assert access_allowed(configured_token="correct-horse", supplied_token=None) is False
+
+
+def test_logger_redacts_secret_like_values_before_persisting():
+    compact = AgentLogger._compact({"change": "rotate api_key=super-secret-value token: bearer-token"})
+    encoded = str(compact)
+    assert "super-secret-value" not in encoded
+    assert "bearer-token" not in encoded
+    assert "[REDACTED]" in encoded

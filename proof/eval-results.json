@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-12T09:47:44.573819+00:00",
+  "generated_at": "2026-07-12T10:29:50.156440+00:00",
   "scenarios": [
     {
       "id": "eval-001",
@@ -17,7 +17,7 @@
         "penalty": 15000,
         "compliance_flags": 1
       },
-      "duration_seconds": 0.02
+      "duration_seconds": 0.024
     },
     {
       "id": "eval-002",
@@ -35,7 +35,7 @@
         "penalty": 0,
         "compliance_flags": 2
       },
-      "duration_seconds": 0.016
+      "duration_seconds": 0.017
     },
     {
       "id": "eval-003",
@@ -53,7 +53,7 @@
         "penalty": 1000,
         "compliance_flags": 0
       },
-      "duration_seconds": 0.031
+      "duration_seconds": 0.028
     },
     {
       "id": "eval-004",
@@ -71,7 +71,7 @@
         "penalty": 18000,
         "compliance_flags": 3
       },
-      "duration_seconds": 0.02
+      "duration_seconds": 0.019
     },
     {
       "id": "eval-005",
@@ -89,7 +89,7 @@
         "penalty": 5000,
         "compliance_flags": 1
       },
-      "duration_seconds": 0.021
+      "duration_seconds": 0.015
     },
     {
       "id": "eval-006",
@@ -107,7 +107,7 @@
         "penalty": 8000,
         "compliance_flags": 0
       },
-      "duration_seconds": 0.021
+      "duration_seconds": 0.017
     },
     {
       "id": "eval-007",
@@ -125,7 +125,7 @@
         "penalty": 9000,
         "compliance_flags": 2
       },
-      "duration_seconds": 0.019
+      "duration_seconds": 0.017
     },
     {
       "id": "eval-008",
@@ -161,7 +161,7 @@
         "penalty": 0,
         "compliance_flags": 3
       },
-      "duration_seconds": 0.017
+      "duration_seconds": 0.029
     },
     {
       "id": "eval-010",
@@ -179,7 +179,7 @@
         "penalty": 8000,
         "compliance_flags": 1
       },
-      "duration_seconds": 0.027
+      "duration_seconds": 0.014
     }
   ],
   "summary": {

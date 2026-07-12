@@ -4,6 +4,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import re
 from threading import Lock
 from typing import Any
 from uuid import uuid4
@@ -60,4 +61,14 @@ class AgentLogger:
         if value is None:
             return None
         encoded = json.dumps(value, default=str)
-        return value if len(encoded) <= limit else encoded[:limit] + "…"
+        encoded = re.sub(
+            r"(?i)(api[_-]?key|token|secret|password)\s*[:=]\s*[^\s\"',}]+",
+            r"\1=[REDACTED]",
+            encoded,
+        )
+        if len(encoded) > limit:
+            return encoded[:limit] + "…"
+        try:
+            return json.loads(encoded)
+        except json.JSONDecodeError:
+            return encoded
