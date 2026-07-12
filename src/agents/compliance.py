@@ -36,13 +36,18 @@ class ComplianceAgent:
     def _build_flag(self, rule: dict[str, Any], affected: list[dict[str, Any]]) -> dict[str, Any]:
         framework = self.frameworks[rule["framework_key"]]
         requirement = next(item for item in framework["requirements"] if item["id"] == rule["requirement_id"])
+        severity = {"at_risk": 1, "violation": 2}
+        risk_level = max(
+            (rule["risk_level"], requirement["risk_level"]),
+            key=lambda value: severity.get(value, 0),
+        )
         tagged = [item["service_name"] for item in affected if rule["framework_key"] in item.get("compliance_tags", [])]
         actions = [f"Document controls for {requirement['name']}", "Attach evidence to the change record", f"Obtain review from {self.REVIEWERS[rule['framework_key']]}" ]
         return {
             "framework": framework["name"], "framework_key": rule["framework_key"], "requirement_id": requirement["id"],
-            "requirement": requirement["name"], "description": requirement["description"], "risk_level": rule["risk_level"],
+            "requirement": requirement["name"], "description": requirement["description"], "risk_level": risk_level,
             "affected_systems": tagged[:5] or [item["service_name"] for item in affected[:3]], "required_actions": actions,
-            "reviewer": self.REVIEWERS[rule["framework_key"]], "is_blocking": rule["risk_level"] == "violation",
+            "reviewer": self.REVIEWERS[rule["framework_key"]], "is_blocking": risk_level == "violation",
         }
 
     @staticmethod
@@ -54,4 +59,8 @@ class ComplianceAgent:
             rules.append({"framework_key": "GDPR", "requirement_id": "GDPR-8", "risk_level": "at_risk"})
         if "SOC2" in tags and any(word in text for word in ("change", "deploy", "api", "access")):
             rules.append({"framework_key": "SOC2", "requirement_id": "SOC2-3", "risk_level": "at_risk"})
-        return rules[:2]
+        if "PCI-DSS" in tags and any(word in text for word in ("payment", "card", "api", "billing")):
+            rules.append({"framework_key": "PCI-DSS", "requirement_id": "PCI-3", "risk_level": "at_risk"})
+        if "HIPAA" in tags and any(word in text for word in ("health", "medical", "phi", "data")):
+            rules.append({"framework_key": "HIPAA", "requirement_id": "HIPAA-4", "risk_level": "at_risk"})
+        return rules[:4]

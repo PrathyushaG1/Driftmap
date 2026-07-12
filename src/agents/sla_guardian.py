@@ -1,6 +1,8 @@
 """SLA specialist: quantify commitments, exposure, and approvals."""
 from __future__ import annotations
 
+import json
+from pathlib import Path
 import time
 from typing import Any
 
@@ -13,6 +15,8 @@ class SLAGuardianAgent:
     def __init__(self, graph: DependencyGraph | None = None, catalog: ChangeCatalog | None = None):
         self.graph = graph or get_graph()
         self.catalog = catalog or ChangeCatalog()
+        registry_path = Path(__file__).resolve().parents[1] / "data" / "sla-registries.json"
+        self.approval_thresholds = json.loads(registry_path.read_text(encoding="utf-8"))["approval_thresholds"]
 
     def analyze(self, affected_systems: list[dict[str, Any]], change_description: str, context: AgentContext) -> dict[str, Any]:
         started = time.perf_counter()
@@ -31,9 +35,10 @@ class SLAGuardianAgent:
                 if len(risks) == 3:
                     break
         total = sum(risk["penalty_exposure_usd"] for risk in risks)
+        approval_level, approvers = self.approval_route(total)
         return {
             "status": "success", "sla_risks": risks, "total_risks": len(risks), "total_penalty_exposure": total,
-            "requires_approval_from": self._approvers(total), "approval_level": self._level(total),
+            "requires_approval_from": approvers, "approval_level": approval_level,
             "duration_ms": round((time.perf_counter() - started) * 1000, 2),
         }
 
@@ -55,16 +60,13 @@ class SLAGuardianAgent:
             "is_customer_facing": service["tier"] == "critical", "team_owner": owner,
         }
 
-    @staticmethod
-    def _approvers(total: float) -> list[str]:
-        if total >= 50000:
-            return ["Team Lead", "Engineering Manager", "VP Engineering"]
-        if total >= 20000:
-            return ["Team Lead", "Engineering Manager"]
-        if total > 0:
-            return ["Team Lead"]
-        return []
-
-    @staticmethod
-    def _level(total: float) -> str:
-        return "critical" if total >= 50000 else "high" if total >= 20000 else "medium" if total >= 5000 else "low" if total else "none"
+    def approval_route(self, total: float) -> tuple[str, list[str]]:
+        """Select the single accountable approver from configured exposure brackets."""
+        if total <= 0:
+            return "none", []
+        for level in ("low", "medium", "high", "critical"):
+            threshold = self.approval_thresholds[level]
+            if total <= threshold["max_penalty"]:
+                return level, [threshold["approver"]]
+        critical = self.approval_thresholds["critical"]
+        return "critical", [critical["approver"]]

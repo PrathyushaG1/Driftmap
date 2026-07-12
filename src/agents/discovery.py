@@ -35,7 +35,7 @@ class DiscoveryAgent:
                     affected.append(self.graph.describe_impact(scoped_id, 1, [service_id, scoped_id]))
             critical = pattern["critical"]
         else:
-            affected = self.graph.traverse(service_id, max_depth=3, limit=15)
+            affected = self.graph.traverse_impact(service_id, max_depth=3, limit=15)
             critical = [item["service_id"] for item in affected if item["tier"] == "critical" and item["criticality"] == "hard"]
 
         return {

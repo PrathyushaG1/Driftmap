@@ -25,6 +25,7 @@ class AgentContext:
     requires_compliance_review: bool = False
     compliance_review_timeline_days: int = 0
     review_notes: str = ""
+    decision_status: str = "analysis_complete"
     written_report: str = ""
     spoken_report: str = ""
     audio_url: str = ""

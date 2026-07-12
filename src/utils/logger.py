@@ -41,12 +41,13 @@ class AgentLogger:
     def handoff(self, source: str, destination: str, context: Any) -> dict[str, Any]:
         return self.log(f"{source}→{destination}", "handoff", output_data=context, metadata={"handoff": True, "from": source, "to": destination})
 
-    def finalize(self, status: str, final_output: Any = None) -> dict[str, Any]:
-        return self._write_meta(status, final_output)
+    def finalize(self, status: str, final_output: Any = None, *, quality_gate: str = "unknown") -> dict[str, Any]:
+        return self._write_meta(status, final_output, quality_gate=quality_gate)
 
-    def _write_meta(self, status: str, final_output: Any = None) -> dict[str, Any]:
+    def _write_meta(self, status: str, final_output: Any = None, *, quality_gate: str = "pending") -> dict[str, Any]:
         meta = {
             "run_id": self.run_id, "started_at": self.started_at, "updated_at": _now(), "status": status,
+            "quality_gate": quality_gate,
             "total_steps": len(self.steps), "total_cost_usd": round(sum(step["cost_usd"] for step in self.steps), 4),
             "total_tokens": sum(step["tokens_used"] for step in self.steps),
             "agents_involved": sorted({step["agent"] for step in self.steps}), "final_output_summary": self._compact(final_output),

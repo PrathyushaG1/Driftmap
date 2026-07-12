@@ -28,8 +28,18 @@ class OrchestratorAgent:
         self.reporter = ReporterAgent(elevenlabs_api_key, audio_dir)
         self.log_dir = log_dir
 
-    def process_change(self, change_description: str, session_history: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    def process_change(
+        self,
+        change_description: str,
+        session_history: list[dict[str, Any]] | None = None,
+        *,
+        allow_external_tts: bool = False,
+    ) -> dict[str, Any]:
         started = time.perf_counter()
+        if not change_description.strip():
+            return {"status": "error", "error": "Change description is required", "change_description": change_description}
+        if len(change_description) > 2_000:
+            return {"status": "error", "error": "Change description exceeds 2,000 characters", "change_description": change_description[:100]}
         logger = AgentLogger(self.log_dir)
         costs = CostTracker()
         context = AgentContext(
@@ -72,11 +82,12 @@ class OrchestratorAgent:
             logger.log("compliance", "map_controls", duration_ms=compliance["duration_ms"], tokens=980, cost=step["cost_usd"], output_data={"flags": len(context.compliance_flags), "review": context.requires_compliance_review})
 
             context.review_notes = self._review(context, discovery)
-            logger.log("orchestrator", "review", output_data={"notes": context.review_notes, "quality_gate": "passed"})
+            context.decision_status, quality_gate = self._decision(context, discovery)
+            logger.log("orchestrator", "review", output_data={"notes": context.review_notes, "quality_gate": quality_gate, "decision": context.decision_status})
             logger.handoff("orchestrator", "reporter", {"affected": context.total_affected, "risks": len(context.sla_risks), "flags": len(context.compliance_flags)})
 
             context.total_duration_ms = (time.perf_counter() - started) * 1000
-            report = self.reporter.synthesize(context)
+            report = self.reporter.synthesize(context, allow_external_tts=allow_external_tts)
             step = costs.record("reporter", "synthesize", 760, 1100)
             logger.log("reporter", "synthesize", duration_ms=report["duration_ms"], tokens=1860, cost=step["cost_usd"], output_data={"voice_status": report["voice_status"], "written": True})
 

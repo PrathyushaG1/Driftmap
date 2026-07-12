@@ -56,6 +56,34 @@ class DependencyGraph:
                     break
         return affected
 
+    def traverse_impact(self, service_id: str, max_depth: int = 3, limit: int = 15) -> list[dict[str, Any]]:
+        """Traverse callers and runtime dependencies to estimate full blast radius."""
+        if service_id not in self.services:
+            return []
+        queue = deque([service_id])
+        depth = {service_id: 0}
+        paths = {service_id: [service_id]}
+        affected: list[dict[str, Any]] = []
+        while queue and len(affected) < limit:
+            current = queue.popleft()
+            if depth[current] >= max_depth:
+                continue
+            incident = [
+                (neighbor, {**edge, "type": f"caller_via_{edge['type']}"})
+                for neighbor, edge in self.incoming.get(current, [])
+            ]
+            incident.extend(self.outgoing.get(current, []))
+            for neighbor, edge in incident:
+                if neighbor in depth:
+                    continue
+                depth[neighbor] = depth[current] + 1
+                paths[neighbor] = [*paths[current], neighbor]
+                queue.append(neighbor)
+                affected.append(self.describe_impact(neighbor, depth[neighbor], paths[neighbor], edge))
+                if len(affected) >= limit:
+                    break
+        return affected
+
     def describe_impact(self, service_id: str, distance: int, path: list[str], edge: dict[str, Any] | None = None) -> dict[str, Any]:
         service = self.services[service_id]
         edge = edge or {"type": "policy_scope", "criticality": "hard" if service["tier"] == "critical" else "soft"}

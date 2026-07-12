@@ -13,13 +13,19 @@ class ReporterAgent:
     def __init__(self, elevenlabs_api_key: str | None = None, audio_dir: str | Path | None = None):
         self.tts = ElevenLabsTTS(elevenlabs_api_key, audio_dir)
 
-    def synthesize(self, context: AgentContext) -> dict[str, Any]:
+    def synthesize(self, context: AgentContext, *, allow_external_tts: bool = False) -> dict[str, Any]:
         started = time.perf_counter()
         written = self._written(context)
         spoken = self.tts.spoken_report(context.change_description, context.total_affected, context.sla_risks, context.total_penalty_exposure, context.compliance_flags)
-        audio = self.tts.speak(spoken)
+        audio = self.tts.speak(spoken) if allow_external_tts else None
+        if audio:
+            voice_status = "generated"
+        elif self.tts.api_key and not allow_external_tts:
+            voice_status = "consent_required"
+        else:
+            voice_status = "text_fallback"
         context.written_report, context.spoken_report, context.audio_url = written, spoken, audio or ""
-        return {"status": "success", "written_report": written, "spoken_report": spoken, "audio_path": audio, "voice_status": "generated" if audio else "text_fallback", "duration_ms": round((time.perf_counter() - started) * 1000, 2)}
+        return {"status": "success", "written_report": written, "spoken_report": spoken, "audio_path": audio, "voice_status": voice_status, "duration_ms": round((time.perf_counter() - started) * 1000, 2)}
 
     def _written(self, context: AgentContext) -> str:
         lines = [
