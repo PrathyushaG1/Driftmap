@@ -10,7 +10,7 @@ DRIFTMAP is an end-to-end Enterprise Change Impact Engine. Five cooperating agen
 - **Discovery** traverses a validated graph of **52 services and 134 dependencies**.
 - **SLA Guardian** identifies contractual risks, dollar exposure, mitigations, and approval levels.
 - **Compliance** maps changes to GDPR, SOC 2, PCI-DSS, and HIPAA controls.
-- **Reporter** produces Markdown and spoken briefing text; ElevenLabs MP3 is enabled when configured.
+- **Reporter** produces Markdown and spoken briefing text; ElevenLabs MP3 requires configuration and explicit consent for each run.
 - **Observability** writes a JSONL trace and run metadata with step, latency, token, and estimated cost data.
 - **Management console** supports change input, demo scenarios, detailed results, trace inspection, and session history.
 - **Evaluation** contains 10 named scenarios; the checked-in evaluator writes machine-readable evidence.
@@ -31,7 +31,7 @@ User / Streamlit console
           └── dashboard / run history
 ```
 
-Curated enterprise policies in `src/data/change-patterns.json` make common changes deterministic and explainable. Unknown changes fall back to service-name resolution and bounded graph traversal rather than failing or inventing systems.
+Curated enterprise policies in `src/data/change-patterns.json` make common changes deterministic and explainable. Generic changes traverse both callers and runtime dependencies. Unresolved services fail closed with a **manual validation required** decision instead of a false approval.
 
 ## Quick start
 
@@ -44,21 +44,31 @@ uv run streamlit run src/dashboard/app.py
 
 Open <http://localhost:8501>, keep **Deprecate Payments API v1**, and select **Analyze impact**.
 
+### Deployment access control
+
+Set an access token before exposing the dashboard outside a trusted local network:
+
+```bash
+export DRIFTMAP_ACCESS_TOKEN='replace-with-a-long-random-token'
+uv run streamlit run src/dashboard/app.py
+```
+
+When configured, the dashboard reveals no topology or reports until the token is entered. Place production deployments behind TLS and an identity-aware proxy as an additional boundary.
+
 ### Optional voice audio
 
 Spoken report text always works. To synthesize MP3 audio:
 
 ```bash
-cp .env.example .env
-# export/load ELEVENLABS_API_KEY in your shell
+export ELEVENLABS_API_KEY='your-key'
 ```
 
-The integration uses ElevenLabs' multilingual v2 model and fails safely to text if the key or service is unavailable.
+The integration uses ElevenLabs' multilingual v2 model and fails safely to text if the key or service is unavailable. Audio is off by default even when a key exists; the operator must opt in for each analysis because its summary is sent to ElevenLabs.
 
 ## Verification
 
 ```bash
-# Full automated suite (engine + 10 eval contracts + dashboard interaction)
+# Full automated suite (engine + 10 eval contracts + dashboard result contract)
 uv run pytest -q
 
 # Static quality gate

@@ -2,6 +2,7 @@ from src.agents.orchestrator import OrchestratorAgent
 from src.agents.reporter import ReporterAgent
 from src.agents.sla_guardian import SLAGuardianAgent
 from src.utils.context import AgentContext
+from src.utils.logger import AgentLogger
 from src.utils.security import access_allowed
 
 

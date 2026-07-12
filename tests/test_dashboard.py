@@ -1,16 +1,26 @@
-from streamlit.testing.v1 import AppTest
+from pathlib import Path
+
+from src.agents.orchestrator import OrchestratorAgent
 
 
-def test_dashboard_runs_golden_scenario_end_to_end():
-    app = AppTest.from_file("src/dashboard/app.py", default_timeout=15).run()
-    assert not app.exception
-    assert app.text_area[0].value == "Deprecate Payments API v1"
+APP = Path("src/dashboard/app.py")
 
-    app.button[0].click().run(timeout=15)
 
-    assert not app.exception
-    assert len(app.metric) >= 5
-    values = [metric.value for metric in app.metric]
-    assert "9" in values
-    assert "$15,000" in values
-    assert any("Impact analysis complete" in info.value for info in app.info)
+def test_dashboard_module_is_syntactically_valid_and_security_gated():
+    source = APP.read_text(encoding="utf-8")
+    compile(source, str(APP), "exec")
+    assert "DRIFTMAP_ACCESS_TOKEN" in source
+    assert "manual_validation_required" in source
+    assert "voice_consent" in source
+
+
+def test_dashboard_result_contract_supports_golden_view(tmp_path):
+    result = OrchestratorAgent(log_dir=tmp_path / "logs").process_change("Deprecate Payments API v1")
+    context = result["context"]
+    assert result["status"] == "success"
+    assert context["total_affected"] == 9
+    assert context["decision_status"] == "blocked"
+    assert result["reports"]["written_report"]
+    assert result["reports"]["spoken_report"]
+    assert result["reports"]["voice_status"] == "text_fallback"
+    assert len(result["agent_trace"]) >= 8

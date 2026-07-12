@@ -1,6 +1,7 @@
 """DRIFTMAP management console."""
 from __future__ import annotations
 
+import os
 from pathlib import Path
 import sys
 
@@ -13,6 +14,7 @@ if str(ROOT) not in sys.path:
 
 from src.agents.orchestrator import OrchestratorAgent  # noqa: E402
 from src.utils.graph_loader import get_graph  # noqa: E402
+from src.utils.security import access_allowed  # noqa: E402
 
 
 st.set_page_config(page_title="DRIFTMAP · Change Intelligence", page_icon="◈", layout="wide", initial_sidebar_state="expanded")
@@ -62,7 +64,11 @@ def run(change: str) -> None:
         return
     with st.status("Agency analyzing enterprise impact…", expanded=True) as status:
         st.write("◈ Orchestrator classified the change and built a delegation plan")
-        result = st.session_state.engine.process_change(change, st.session_state.history)
+        result = st.session_state.engine.process_change(
+            change,
+            st.session_state.history,
+            allow_external_tts=st.session_state.get("voice_consent", False),
+        )
         if result["status"] == "success":
             st.write("↳ Discovery mapped the dependency blast radius")
             st.write("↳ SLA Guardian and Compliance ran in parallel")
@@ -133,9 +139,11 @@ def render_result(result: dict) -> None:
             else:
                 st.caption("Text fallback active · add ELEVENLABS_API_KEY to generate MP3 audio")
             st.markdown("### Decision gate")
-            if any(flag["is_blocking"] for flag in ctx["compliance_flags"]):
+            if ctx["decision_status"] == "manual_validation_required":
+                st.error("MANUAL VALIDATION REQUIRED · No known service matched; do not proceed")
+            elif ctx["decision_status"] == "blocked":
                 st.error("BLOCKED · Resolve compliance violations before deployment")
-            elif ctx["total_penalty_exposure"]:
+            elif ctx["decision_status"] == "approval_required":
                 st.warning("APPROVAL REQUIRED · Contractual exposure detected")
             else:
                 st.success("STANDARD REVIEW · No blocking controls detected")
@@ -178,6 +186,12 @@ def render_result(result: dict) -> None:
 
 
 def main() -> None:
+    configured_token = os.getenv("DRIFTMAP_ACCESS_TOKEN")
+    if configured_token:
+        supplied_token = st.text_input("Access token", type="password", help="Required for deployed instances")
+        if not access_allowed(configured_token, supplied_token):
+            st.warning("This DRIFTMAP deployment is access-controlled.")
+            st.stop()
     init_state()
     render_sidebar()
     st.markdown("""
@@ -191,6 +205,12 @@ def main() -> None:
     st.markdown("### Analyze a proposed change")
     st.selectbox("Demo scenario", ["Custom"] + EXAMPLES, key="scenario", label_visibility="collapsed", on_change=lambda: st.session_state.update(change=st.session_state.scenario) if st.session_state.scenario != "Custom" else None)
     st.text_area("Change description", key="change", height=105, placeholder="e.g. Deprecate Payments API v1 next Friday")
+    st.checkbox(
+        "Send this run's spoken summary to ElevenLabs",
+        key="voice_consent",
+        disabled=not bool(st.session_state.engine.reporter.tts.api_key),
+        help="Off by default. When enabled, the change summary is sent to ElevenLabs for MP3 synthesis.",
+    )
     c1, c2, _ = st.columns([1, 1, 5])
     if c1.button("Analyze impact", type="primary", use_container_width=True):
         run(st.session_state.change)

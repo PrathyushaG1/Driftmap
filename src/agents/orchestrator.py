@@ -95,7 +95,11 @@ class OrchestratorAgent:
             context.completed_at = _now()
             cost_summary = costs.summary()
             context.total_cost_usd = cost_summary["total_cost_usd"]
-            metadata = logger.finalize("completed", {"affected": context.total_affected, "penalty": context.total_penalty_exposure, "flags": len(context.compliance_flags)})
+            metadata = logger.finalize(
+                "completed",
+                {"affected": context.total_affected, "penalty": context.total_penalty_exposure, "flags": len(context.compliance_flags)},
+                quality_gate=quality_gate,
+            )
             return {
                 "status": "success", "run_id": context.run_id, "change_description": context.change_description,
                 "change_type": context.change_type, "context": context.to_dict(), "reports": report,
@@ -104,7 +108,7 @@ class OrchestratorAgent:
         except Exception as exc:
             context.review_notes = f"Pipeline error: {exc}"
             logger.log("orchestrator", "error", output_data={"error": str(exc)})
-            logger.finalize("error", {"error": str(exc)})
+            logger.finalize("error", {"error": str(exc)}, quality_gate="failed")
             return {"status": "error", "error": str(exc), "change_description": change_description, "partial_context": context.to_dict()}
 
     @staticmethod
@@ -117,6 +121,16 @@ class OrchestratorAgent:
         if context.change_type in {"data_migration", "policy_change"} and not context.compliance_flags:
             concerns.append("No compliance controls triggered")
         return "; ".join(concerns) if concerns else "Specialist outputs are complete and internally consistent."
+
+    @staticmethod
+    def _decision(context: AgentContext, discovery: dict[str, Any]) -> tuple[str, str]:
+        if discovery["status"] == "no_match":
+            return "manual_validation_required", "needs_review"
+        if any(flag["is_blocking"] for flag in context.compliance_flags):
+            return "blocked", "blocked"
+        if context.requires_approval_from:
+            return "approval_required", "needs_review"
+        return "standard_review", "passed"
 
     @staticmethod
     def _trace(steps: list[dict[str, Any]]) -> list[dict[str, Any]]:
